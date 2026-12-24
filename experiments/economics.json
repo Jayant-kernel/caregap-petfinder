@@ -1,0 +1,102 @@
+{
+  "base": {
+    "assumptions_sen_except_donors": {
+      "donors": 10,
+      "gift": 1000,
+      "cap": 5000,
+      "hosting": 0,
+      "inference": 0,
+      "fees": 300,
+      "other": 3000
+    },
+    "result": {
+      "scope": "simulated month per 1000 active users, minor units",
+      "currency": "MYR",
+      "direct": 10000,
+      "sponsor": 5000,
+      "gross": 15000,
+      "costs": 3300,
+      "net": 11700
+    }
+  },
+  "no_sponsor": {
+    "assumptions_sen_except_donors": {
+      "donors": 10,
+      "gift": 1000,
+      "cap": 0,
+      "hosting": 0,
+      "inference": 0,
+      "fees": 300,
+      "other": 3000
+    },
+    "result": {
+      "scope": "simulated month per 1000 active users, minor units",
+      "currency": "MYR",
+      "direct": 10000,
+      "sponsor": 0,
+      "gross": 10000,
+      "costs": 3300,
+      "net": 6700
+    }
+  },
+  "low_conversion": {
+    "assumptions_sen_except_donors": {
+      "donors": 3,
+      "gift": 1000,
+      "cap": 5000,
+      "hosting": 0,
+      "inference": 0,
+      "fees": 90,
+      "other": 3000
+    },
+    "result": {
+      "scope": "simulated month per 1000 active users, minor units",
+      "currency": "MYR",
+      "direct": 3000,
+      "sponsor": 3000,
+      "gross": 6000,
+      "costs": 3090,
+      "net": 2910
+    }
+  },
+  "hosting": {
+    "assumptions_sen_except_donors": {
+      "donors": 10,
+      "gift": 1000,
+      "cap": 5000,
+      "hosting": 5000,
+      "inference": 0,
+      "fees": 300,
+      "other": 3000
+    },
+    "result": {
+      "scope": "simulated month per 1000 active users, minor units",
+      "currency": "MYR",
+      "direct": 10000,
+      "sponsor": 5000,
+      "gross": 15000,
+      "costs": 8300,
+      "net": 6700
+    }
+  },
+  "combined_downside": {
+    "assumptions_sen_except_donors": {
+      "donors": 3,
+      "gift": 1000,
+      "cap": 0,
+      "hosting": 5000,
+      "inference": 0,
+      "fees": 90,
+      "other": 3000
+    },
+    "result": {
+      "scope": "simulated month per 1000 active users, minor units",
+      "currency": "MYR",
+      "direct": 3000,
+      "sponsor": 0,
+      "gross": 3000,
+      "costs": 8090,
+      "net": -5090
+    }
+  }
+}

@@ -1,0 +1,8 @@
+private-data/
+evidence/
+tests/node_modules/
+experiments/build-notebook/*
+!experiments/build-notebook/holdout.json
+.ipynb_checkpoints/
+*.env
+kaggle.json

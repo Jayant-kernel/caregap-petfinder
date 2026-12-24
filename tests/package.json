@@ -1,0 +1,9 @@
+{
+  "name": "caregap-offline-tests",
+  "version": "1.0.0",
+  "private": true,
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.66.1"
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "counts": {
+    "age_species": 0.7272760792860216,
+    "boosting": 0.69735894369911,
+    "gain": 0.029917135586911565,
+    "interval": [
+      0.012689581506451594,
+      0.04891404316922321
+    ],
+    "groups": 1119,
+    "listings": 2634
+  },
+  "calibration": {
+    "all": {
+      "age_species": {
+        "n": 2634,
+        "brier": 0.23827994125496677,
+        "mean_error": 0.023471084829704926,
+        "ece": 0.023471084829704926
+      },
+      "boosting": {
+        "n": 2634,
+        "brier": 0.23061864684851616,
+        "mean_error": 0.02893931833329628,
+        "ece": 0.03123526254523044
+      }
+    },
+    "single": {
+      "age_species": {
+        "n": 752,
+        "brier": 0.2434381256193834,
+        "mean_error": -0.04624467221629675,
+        "ece": 0.05386765709237825
+      },
+      "boosting": {
+        "n": 752,
+        "brier": 0.24143508984524675,
+        "mean_error": -0.026125677638974654,
+        "ece": 0.05825084149321189
+      }
+    },
+    "two_to_nine": {
+      "age_species": {
+        "n": 1062,
+        "brier": 0.24431005511241644,
+        "mean_error": 0.04725436264913492,
+        "ece": 0.05430439311329803
+      },
+      "boosting": {
+        "n": 1062,
+        "brier": 0.23961715290726726,
+        "mean_error": 0.043970144672443784,
+        "ece": 0.05690560203040708
+      }
+    },
+    "ten_plus": {
+      "age_species": {
+        "n": 820,
+        "brier": 0.22573977593953642,
+        "mean_error": 0.05660329001794714,
+        "ece": 0.08671906421857413
+      },
+      "boosting": {
+        "n": 820,
+        "brier": 0.20904501444859544,
+        "mean_error": 0.05997119564911714,
+        "ece": 0.08320271871882243
+      }
+    },
+    "cats": {
+      "age_species": {
+        "n": 1319,
+        "brier": 0.237142656626718,
+        "mean_error": 0.035787580426504574,
+        "ece": 0.0357875804265046
+      },
+      "boosting": {
+        "n": 1319,
+        "brier": 0.23220292964560768,
+        "mean_error": 0.03952291195443385,
+        "ece": 0.04036440420216422
+      }
+    },
+    "dogs": {
+      "age_species": {
+        "n": 1315,
+        "brier": 0.239420685304138,
+        "mean_error": 0.011117124607515773,
+        "ece": 0.02525289170958314
+      },
+      "boosting": {
+        "n": 1315,
+        "brier": 0.22902954494025488,
+        "mean_error": 0.01832353127148606,
+        "ece": 0.03314676123342815
+      }
+    }
+  },
+  "budget": {
+    "all": {
+      "age_species": {
+        "groups": 1119,
+        "short_groups": 594,
+        "short_sen": 1503991,
+        "excess_sen": 1751311,
+        "sponsor_cap_sen": 2665327
+      },
+      "boosting": {
+        "groups": 1119,
+        "short_groups": 592,
+        "short_sen": 1408236,
+        "excess_sen": 1713148,
+        "sponsor_cap_sen": 2694169
+      },
+      "one_extra": {
+        "groups": 1119,
+        "short_groups": 61,
+        "short_sen": 202716,
+        "excess_sen": 3255973,
+        "sponsor_cap_sen": 4068563
+      }
+    },
+    "single": {
+      "age_species": {
+        "groups": 752,
+        "short_groups": 433,
+        "short_sen": 795532,
+        "excess_sen": 656440,
+        "sponsor_cap_sen": 796199
+      },
+      "boosting": {
+        "groups": 752,
+        "short_groups": 433,
+        "short_sen": 744376,
+        "excess_sen": 665796,
+        "sponsor_cap_sen": 826517
+      },
+      "one_extra": {
+        "groups": 752,
+        "short_groups": 0,
+        "short_sen": 0,
+        "excess_sen": 1276000,
+        "sponsor_cap_sen": 1504000
+      }
+    },
+    "ten_plus": {
+      "age_species": {
+        "groups": 37,
+        "short_groups": 12,
+        "short_sen": 177208,
+        "excess_sen": 362866,
+        "sponsor_cap_sen": 804822
+      },
+      "boosting": {
+        "groups": 37,
+        "short_groups": 12,
+        "short_sen": 132139,
+        "excess_sen": 328847,
+        "sponsor_cap_sen": 810346
+      },
+      "one_extra": {
+        "groups": 37,
+        "short_groups": 9,
+        "short_sen": 88263,
+        "excess_sen": 432971,
+        "sponsor_cap_sen": 884346
+      }
+    }
+  },
+  "verdict": "supported",
+  "source_sha256": "589f0edc5cac690b64e123528025f7a5a571ffa096f620260187917b1c7c6e2b",
+  "model_sha256": "1652edca1993751e083e4dd07abb47cb22794fc89e52f07c6f7dd2f43b0d8798",
+  "independent_check": {
+    "target": "AdoptionSpeed 3 or 4",
+    "source": "proxy",
+    "train": 12359,
+    "test": 2634,
+    "baseline_brier": 0.25001574163557133,
+    "candidate_brier": 0.2306186468485162,
+    "loss_reduction": 0.01939709478705512,
+    "scope": "sample only, no causal or revenue inference"
+  },
+  "overlap": 0,
+  "bootstrap_draws": 10000,
+  "seed": 194,
+  "hypothetical_week_sen": 4000
+}

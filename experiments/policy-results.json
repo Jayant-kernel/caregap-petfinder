@@ -1,0 +1,74 @@
+{
+  "synthetic": true,
+  "seed": 194,
+  "scenarios": 256,
+  "currency": "sen",
+  "results": {
+    "firstCome": {
+      "spent": 3030774,
+      "residual": 7044954,
+      "urgentResidual": 1753125,
+      "eligible": 3712,
+      "covered": 1096,
+      "untouched": 2360,
+      "urgent": 949,
+      "skipped": 725,
+      "meanLargestShare": 0.458
+    },
+    "largestGap": {
+      "spent": 3030774,
+      "residual": 7044954,
+      "urgentResidual": 1808084,
+      "eligible": 3712,
+      "covered": 153,
+      "untouched": 2755,
+      "urgent": 949,
+      "skipped": 919,
+      "meanLargestShare": 0.4382
+    },
+    "probability": {
+      "spent": 3030774,
+      "residual": 7044954,
+      "urgentResidual": 1689182,
+      "eligible": 3712,
+      "covered": 1050,
+      "untouched": 2406,
+      "urgent": 949,
+      "skipped": 728,
+      "meanLargestShare": 0.46
+    },
+    "urgentSmallest": {
+      "spent": 3030774,
+      "residual": 7044954,
+      "urgentResidual": 518970,
+      "eligible": 3712,
+      "covered": 1651,
+      "untouched": 1805,
+      "urgent": 949,
+      "skipped": 153,
+      "meanLargestShare": 0.3595
+    },
+    "equal": {
+      "spent": 3030774,
+      "residual": 7044954,
+      "urgentResidual": 1698921,
+      "eligible": 3712,
+      "covered": 908,
+      "untouched": 0,
+      "urgent": 949,
+      "skipped": 0,
+      "meanLargestShare": 0.0852
+    },
+    "urgentEqual": {
+      "spent": 3030774,
+      "residual": 7044954,
+      "urgentResidual": 518970,
+      "eligible": 3712,
+      "covered": 1013,
+      "untouched": 912,
+      "urgent": 949,
+      "skipped": 0,
+      "meanLargestShare": 0.2998
+    }
+  }
+}
