@@ -1,3 +1,4 @@
+/.wrangler/
 private-data/
 evidence/
 tests/node_modules/

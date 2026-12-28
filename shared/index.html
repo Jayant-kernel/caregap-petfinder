@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CareGap · Shared care fund</title>
+<link rel="stylesheet" href="/ui.css">
+<script defer src="/demo/art.js"></script>
+<script defer src="/demo/model.js"></script>
+<script defer src="/demo/predict.js"></script>
+<script defer src="/intake.js"></script>
+<script defer src="/ui.js"></script>
+</head>
+<body>
+<header><div class="wrap row">
+  <a class="brand" href="/">
+    <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+      <rect width="40" height="40" rx="14" fill="#164f41"/>
+      <g fill="#fff1ca" transform="rotate(-12 20 20)">
+        <ellipse cx="10" cy="17" rx="3" ry="4"/><ellipse cx="16" cy="11" rx="3" ry="4.5"/>
+        <ellipse cx="24" cy="11" rx="3" ry="4.5"/><ellipse cx="30" cy="17" rx="3" ry="4"/>
+        <path d="M11 27C9 23 16 16 20 16S31 23 29 27Q28 32 20 29Q12 32 11 27"/>
+      </g>
+    </svg>CareGap
+  </a>
+  <span>Local demo · Simulated gifts only</span>
+  <select id="language" aria-label="Language">
+    <option value="en" lang="en">English</option>
+    <option value="ms" lang="ms-MY">Bahasa Melayu</option>
+  </select>
+</div></header>
+<main class="wrap">
+  <noscript>Turn on JavaScript to run the demo. <span lang="ms-MY">Aktifkan JavaScript untuk menggunakan demo ini.</span></noscript>
+  <p id="error" role="alert" tabindex="-1"></p>
+  <p id="notice" role="status" tabindex="-1"></p>
+  <section id="welcome" class="grid" hidden>
+    <div class="stack">
+      <p class="label">Shared care fund</p>
+      <h1>Help close a <em>care gap.</em></h1>
+      <p>Start a fictional shelter, choose a pet and open its link in a private window. Both windows share one RM6 sponsor budget.</p>
+      <button class="primary" id="start">Start a shelter demo</button>
+      <small>Each demo starts fresh. Save a campaign link to return to it in this browser.</small>
+    </div>
+    <div id="sample" class="art" aria-hidden="true"></div>
+  </section>
+  <section id="campaign" hidden>
+    <div class="row">
+      <p class="label" id="role"></p>
+      <button id="refresh">Refresh balances</button>
+    </div>
+    <nav id="pets" aria-label="Choose a campaign"></nav>
+    <div class="grid">
+      <article class="sheet">
+        <div class="art" id="picture" aria-hidden="true"></div>
+        <div class="stack pad">
+          <div class="row"><h1 id="name"></h1><strong id="status"></strong></div>
+          <p id="reason"></p>
+          <progress id="progress" aria-label="Weekly funding progress"></progress>
+          <div class="row"><strong id="remaining"></strong><span id="funded"></span></div>
+          <small id="checked"></small>
+        </div>
+      </article>
+      <div class="stack">
+        <section class="sheet pad stack">
+          <h2>Give to <span id="recipient"></span></h2>
+          <p id="sponsor"></p>
+          <form id="give" class="stack">
+            <label>Where should the gift go?
+              <select id="gift-target"><option value="one">This pet only</option><option value="pool">Shared fund · review every share</option></select>
+            </label>
+            <label>Gift amount (RM)<input required id="amount" value="10" inputmode="decimal" maxlength="9"></label>
+            <small id="gift-limit" role="status"></small>
+            <button id="use-remaining" type="button" hidden></button>
+            <button class="primary" id="review">Review gift</button>
+          </form>
+          <p id="paused" hidden></p>
+          <div id="offer" class="stack" hidden>
+            <h3 tabindex="-1" id="reviewTitle">Review this simulated gift</h3>
+            <p id="terms"></p>
+            <strong id="total"></strong>
+            <div id="allocations" class="stack" hidden></div>
+            <button class="primary" id="confirm">Confirm simulated gift</button>
+            <button id="edit">Change amount</button>
+          </div>
+          <small>The sponsor matches up to your gift, the remaining need and the shared budget. No real money changes hands.</small>
+        </section>
+        <section class="sheet pad stack">
+          <img id="qr" hidden alt="Scan to open this campaign on the same Wi-Fi">
+          <label>Campaign link<input id="link" readonly></label>
+          <button id="copy">Copy link</button>
+          <small id="copyNote" role="status">Open in another browser on this computer while the local server is running.</small>
+        </section>
+      </div>
+    </div>
+    <section id="history" class="stack sheet pad" hidden>
+      <h2>Your simulated receipts for this pet and shared gifts</h2>
+      <div id="receipts"></div>
+    </section>
+    <section id="tools" class="grid" hidden>
+      <div class="stack">
+        <p class="label">Shelter tools</p>
+        <h2 id="manage"></h2>
+        <section class="sheet pad stack">
+          <h3>Where the support came from</h3>
+          <p id="breakdown"></p>
+          <small id="counts"></small>
+          <label>Fictional issuer and bill reference<input id="current-bill" maxlength="60" placeholder="DEMO:104"></label>
+        </section>
+        <p>Recheck the care need after seven days. Close a campaign when the request ends. Closure is permanent.</p>
+        <div class="row"><button id="verify">Mark checked today</button><button id="close">Close campaign</button></div>
+      </div>
+      <form id="add" class="stack sheet pad">
+        <h2>Add a campaign</h2>
+        <small>Use fictional details only. Everyone with a link can see all campaigns in this demo.</small>
+        <label>Pet name<input name="name" maxlength="40" required></label>
+        <label>Weekly care item<input name="reason" maxlength="100" required></label>
+        <label>Weekly need (RM)<input name="need" inputmode="decimal" maxlength="9" required></label>
+        <label>Fictional issuer and bill reference<input name="billRef" maxlength="60" required placeholder="DEMO:104"></label>
+        <label>Animal<select name="Type"><option value="2">Cat</option><option value="1">Dog</option></select></label>
+        <label><input type="checkbox" name="urgent"> Mark urgent</label>
+        <button class="primary">Create checked campaign</button>
+      </form>
+    </section>
+    <section id="planning" class="stack sheet pad" hidden aria-labelledby="planning-title">
+      <p class="label">Shelter reserve · independent of checkout</p>
+      <h2 id="planning-title">Plan the next care reserve for this room</h2>
+      <p>Use the recorded intake fields for open, recently checked requests. One animal per request. Saving intake never changes a care gap or moves money.</p>
+      <form id="intake-form" class="stack">
+        <h3 id="intake-title"></h3>
+        <div class="intake-fields">
+          <label>Age in months<input name="Age" type="number" min="0" max="360" step="1" required></label>
+          <label>Sex<select name="Gender"><option value="">Choose</option><option value="1">Male</option><option value="2">Female</option><option value="3">Mixed</option></select></label>
+          <label>Adult size<select name="MaturitySize"><option value="">Choose</option><option value="1">Small</option><option value="2">Medium</option><option value="3">Large</option><option value="4">Extra large</option></select></label>
+          <label>Fur length<select name="FurLength"><option value="">Choose</option><option value="1">Short</option><option value="2">Medium</option><option value="3">Long</option></select></label>
+          <label>Vaccinated<select name="Vaccinated"><option value="">Choose</option><option value="1">Yes</option><option value="2">No</option><option value="3">Unknown</option></select></label>
+          <label>Dewormed<select name="Dewormed"><option value="">Choose</option><option value="1">Yes</option><option value="2">No</option><option value="3">Unknown</option></select></label>
+          <label>Sterilized<select name="Sterilized"><option value="">Choose</option><option value="1">Yes</option><option value="2">No</option><option value="3">Unknown</option></select></label>
+          <label>Health<select name="Health"><option value="">Choose</option><option value="1">Healthy</option><option value="2">Minor issue</option><option value="3">Serious issue</option></select></label>
+        </div>
+        <button id="save-intake">Save intake for this request</button>
+      </form>
+      <div class="intake-fields">
+        <label>Weekly planning cost per listing (RM)<input id="plan-cost" inputmode="decimal" value="40" maxlength="9"></label>
+        <label>Reserve method<select id="plan-method"><option value="trees">Boosted trees</option><option value="rule">Age and species rule</option></select></label>
+      </div>
+      <div class="stack plan-result" aria-live="polite">
+        <strong id="plan-reserve"></strong>
+        <p id="plan-count"></p>
+        <div id="plan-list"></div>
+        <p id="plan-sponsor"></p>
+        <small id="plan-error"></small>
+      </div>
+      <button id="save-plan" disabled>Save fictional sponsor draft</button>
+      <small>Historical waiting-time proxy. Shelter staff decide urgency and verify actual costs. A sponsor draft does not commit the shared budget.</small>
+    </section>
+  </section>
+</main>
+<footer class="wrap row">
+  <span>Fictional cases · Stored locally</span>
+  <a href="/funding/index.html" target="_blank" rel="noopener noreferrer">Sponsor budget lab ↗</a>
+  <a href="/demo/index.html#shelter">Independent planner demo ↗</a>
+</footer>
+</body>
+</html>

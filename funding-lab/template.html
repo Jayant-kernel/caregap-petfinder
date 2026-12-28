@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CareGap | What can a sponsor actually match?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf9f3;color:#153e35;font:16px/1.5 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(990px,91%);margin:2rem auto 4rem}
+header,summary,.pair{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+header{border-bottom:1px solid #ccd5ce;padding-bottom:1rem}
+strong{font: bold 1.45rem Georgia,serif}
+small{font-size:.87rem;color:#47655c}
+h1,h2,h3{font:normal clamp(2rem,5vw,3.7rem)/1.09 Georgia,serif;letter-spacing:-.03em;margin:.8em 0 .3em}
+h2{font-size:1.75rem}h3{font-size:1.4rem;margin-top:0}
+#comparison article h2{font-size:1.4rem;margin-top:0}
+p{max-width:78ch}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.4rem 0}
+article,section,details{border:1px solid #d0dcd4;background:#fff;border-radius:18px;padding:clamp(1rem,3vw,1.6rem)}
+.bar{height:16px;background:#e3ece5;border-radius:8px;margin-top:.8rem;overflow:hidden}
+.bar i{display:block;background:#14604c;height:100%}
+.bar.small i{background:#a34524}
+.pair{gap:.4rem;border-bottom:1px solid #e1e9e4;padding:.5rem 0}
+.pair:last-child{border:0}
+select,summary{min-height:46px;cursor:pointer;font:inherit;color:inherit}
+select{padding:8px;width:100%;border:1px solid #608071;border-radius:8px;background:white;margin-top:.5rem}
+input{display:block;width:100%;padding:10px;border:1px solid #608071;border-radius:8px;font:inherit;color:inherit;margin-top:6px}
+button{min-height:46px;padding:10px 18px;border:0;border-radius:8px;background:#14604c;color:white;font:inherit;font-weight:650;cursor:pointer}
+a{color:#14604c;font-weight:650}
+:focus-visible{outline:3px solid #a34524;outline-offset:4px}
+label,summary{font-weight:650}
+details{margin-top:1rem;padding:.7rem 1.1rem}summary{display:list-item;padding:.7rem 0}
+output{display:block;font:bold 1.8rem Georgia,serif;margin-top:.3rem}
+#cost{color:#a34524}
+footer{margin-top:1.6rem}
+@media(max-width:640px){.grid{grid-template-columns:1fr}main{margin-top:1rem}header{gap:.3rem}}
+</style>
+<main>
+<header><strong>CareGap</strong><small>Simulated month · 1,000 active users · No payments</small></header>
+<h1>How far does RM50 go?</h1>
+<p>Ten donors offer RM10 each to ten different verified requests. A sponsor can match each gift up to the need still open after the gift, with RM50 available across the month.</p>
+<div class="grid" id="comparison"></div>
+<p>Both months assume RM13.50 in processing and RM30 for two hours of staff time. The shelter would need a separate operating budget to keep each full gift and match earmarked for care.</p>
+<section aria-labelledby="stress">
+<h2 id="stress">Test another month</h2>
+<label for="scenario">Choose a replay</label>
+<select id="scenario"></select>
+<details id="custom"><summary>Use your own assumptions</summary>
+<form id="calculator">
+<div class="grid">
+<label for="gifts">Successful RM10 gifts<input id="gifts" type="number" min="0" max="100" step="1" value="10" required></label>
+<label for="gap">Opening gap per request (RM)<input id="gap" type="number" min="10" max="40" step=".01" value="12" required></label>
+<label for="cap">Sponsor pledge (RM)<input id="cap" type="number" min="0" max="1000" step=".01" value="50" required></label>
+<label for="hours">Monthly staff hours<input id="hours" type="number" min="0" max="24" step="1" value="2" required></label>
+<label for="hosting">Monthly hosting (RM)<input id="hosting" type="number" min="0" max="1000" step=".01" value="0" required></label>
+</div>
+<button type="submit">Replay this month</button>
+<p id="calc-error" role="alert"></p>
+</form>
+</details>
+<div aria-live="polite" aria-atomic="true">
+<p id="inputs"></p>
+<div class="grid">
+<div id="money"></div>
+<div id="cost"></div>
+</div>
+<small>Gross earmarks less operating costs</small>
+<output id="net" for="scenario"></output>
+<p id="note"></p>
+</div>
+<details><summary>Follow each simulated receipt</summary>
+<small>Amounts show the original gift and match. A reversal restores both and leaves the original processing fee in the projection.</small>
+<div id="trace"></div></details>
+</section>
+<h2>When do contributions cover overhead?</h2>
+<p>With free hosting and two staff hours, four unmatched gifts yield RM4.60 after costs. Three leave a RM4.05 deficit. Six staff hours raise that threshold to eleven gifts. This economic threshold cannot authorize spending earmarked funds.</p>
+<section aria-labelledby="pool-title">
+<h2 id="pool-title">When donors choose the shared fund</h2>
+<p>Hold the same fifteen RM12 requests, ten RM10 gifts and RM50 pledge fixed. Each pooled gift is explicitly approved by its donor. Earmarked gifts arrive first.</p>
+<label for="pool-count">Number of ten donors who choose the pool <span id="pool-count-label">5</span></label>
+<input id="pool-count" type="range" min="0" max="10" value="5" step="1">
+<div class="grid" id="pool-comparison" aria-live="polite"></div>
+<p>Equal sharing can spread support across more animals and leave more bills partly funded. It suits divisible care such as food. A procedure may require full funding. Participation, gift order and eligible demand are assumed here.</p>
+</section>
+<footer><small>Local simulation · 26 December 2026. Every scenario replays the CareGap funding engine. The projected consumer FPX fee is RM1.25 plus RM0.10 tax per successful gift. Staff time is valued at RM15 per hour. Browser inference and sponsor transfers are assumed free. Costs exclude disputes, extra support and persistent infrastructure. No provider approval, signed sponsor, actual donor response or staff time was observed.</small></footer>
+</main>
+<script>/*ENGINE*/</script>
+<script>/*REPLAY*/</script>
+<script>
+const data = /*RESULTS*/;
+const rows = data.scenarios;
+const labels = {
+ ten_small:'Ten RM12 gaps',base:'Ten RM20 gaps',no_sponsor:'No sponsor',
+ exact_need:'Ten RM10 gaps',partial_cap:'RM25 sponsor cap',low_conversion:'Three gifts with sponsor',
+ combined_downside:'Three gifts and RM50 hosting',zero:'No gifts',three:'Three unmatched gifts',
+ four:'Four unmatched gifts',one_refund:'Reverse gift 1 · RM20 gaps',small_refund:'Reverse gift 1 · RM12 gaps',
+ late_refund:'Reverse gift 10 · RM20 gaps',small_gap:'One RM12 gap',hosting:'RM50 hosting',
+ staff_stress:'Six hours · RM20 gaps',small_staff:'Six hours · RM12 gaps',no_sponsor_staff:'Six hours · no sponsor',
+ no_sponsor_host:'RM50 hosting · no sponsor'
+};
+const byId = id => document.getElementById(id);
+const rm = n => (n<0?'−':'')+'RM'+(Math.abs(n)/100).toFixed(n%100?2:0);
+const pair = (k,v) => '<div class="pair"><span>'+k+'</span><b>'+v+'</b></div>';
+for (const key of ['ten_small','base']) {
+ const r = rows[key];
+ byId('comparison').innerHTML += '<article><h2>'+rm(r.gap)+' open per request</h2>'+
+  '<b>'+rm(r.sponsor)+' matched</b> · '+rm(r.unused)+' unused'+
+  '<div aria-hidden="true" class="bar '+(key==='ten_small'?'small':'')+'"><i style="width:'+100*r.sponsor/r.cap+'%"></i></div>'+
+  pair('Gross earmarks',rm(r.gross))+pair('Economic net',rm(r.net))+'</article>';
+}
+const select = byId('scenario');
+for (const [key, label] of Object.entries(labels)) select.add(new Option(label,key));
+function show(r=rows[select.value]) {
+ if(!r)return;
+ byId('inputs').textContent = r.gifts+' × RM10 · '+rm(r.gap)+' open per request · '+rm(r.cap)+' sponsor cap · '+r.hours+' staff hours';
+ byId('money').innerHTML = pair('Donor funds retained', rm(r.direct))+pair('Sponsor used',rm(r.sponsor))+
+  pair('Sponsor unused',rm(r.unused))+pair('Gross earmarks',rm(r.gross));
+ byId('cost').innerHTML = pair('Processing and tax',rm(r.fees))+pair('Staff',rm(r.staff))+
+  pair('Hosting and inference',rm(r.hosting))+pair('Overhead',rm(r.costs));
+ byId('net').value = rm(r.net)+(r.net<0?' · deficit':' · economic net');
+ byId('note').textContent = r.refund ? 'After all gifts, reversal '+r.refund+' returns RM10 to the donor and releases '+rm(r.match_reversed)+' in matching capacity. No reassignment.' : 'No reversals. The sponsor would pay the shelter separately after reconciliation.';
+ byId('trace').innerHTML = r.receipts.map((x,i)=>pair(x.id+' · request '+(i+1)+(x.refunded?' · reversed':''),rm(x.amount)+' + '+rm(x.match)+' · '+rm(x.remaining_gap)+' still open')).join('') || '<p>No gifts to reconcile.</p>';
+}
+select.addEventListener('change',()=>show());
+byId('calculator').addEventListener('submit',event=>{
+ event.preventDefault();
+ try{
+  const r=FundingReplay.replay({gifts:Number(byId('gifts').value),gap:Math.round(Number(byId('gap').value)*100),
+    cap:Math.round(Number(byId('cap').value)*100),hours:Number(byId('hours').value),hosting:Math.round(Number(byId('hosting').value)*100)});
+  rows.custom=r;
+  if(!select.querySelector('option[value="custom"]'))select.add(new Option('My assumptions','custom'));
+  select.value='custom';byId('calc-error').textContent='';show(r);
+ }catch(error){byId('calc-error').textContent=error.message;}
+});
+function showPool(){
+ const n=Number(byId('pool-count').value);
+ byId('pool-count-label').textContent=n;
+ const baseline=FundingReplay.comparePool(0), chosen=FundingReplay.comparePool(n);
+ const panel=(title,r)=>'<article><h3>'+title+'</h3>'+pair('Match used',rm(r.sponsor))+
+  pair('Gross earmarks',rm(r.gross))+pair('Animals reached',r.reached+' / 15')+
+  pair('Requests closed',r.completed+' / 15')+pair('Economic net',rm(r.net))+'</article>';
+ byId('pool-comparison').innerHTML=panel('Ten earmarked gifts',baseline)+panel(n+' pool gifts',chosen);
+}
+byId('pool-count').addEventListener('input',showPool);
+showPool();
+show();
+</script>
+</html>

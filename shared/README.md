@@ -1,0 +1,12 @@
+# Shared walkthrough
+
+For the local linked sponsor simulation run `node shared/server.cjs --linked` instead of the default server. Open the two Luna links in separate browser profiles. Review RM10 in both before confirming either. One confirmation consumes the shared RM6. Recheck the other quote and observe the fresh terms. The identities and approval are fictional and the in-memory rooms disappear on shutdown. The Worker demonstration uses separate room budgets.
+
+Start the server as in the [setup guide](../README.md). Campaign links work on this machine. Different browsers or profiles must keep separate cookies. Use fictional inputs only.
+
+1. In a new room choose Luna and open her link in two independent donor sessions. Have both review RM10 before either confirms. The first confirmation uses RM6 matching. A second confirmation on the old quote fails. Review again to see RM0 matching. Confirm only after checking the change. Refresh the shelter balances to see RM56 covered. Refund both simulated gifts to restore RM30 covered and RM6 available.
+2. In a fresh room try RM15 for Milo. Choose the smaller amount explicitly or enter RM10. The RM10 review adds RM2. To try a shared gift, select the pool explicitly and enter RM60 in a fresh room. Review RM50 for Luna and RM8 each for Milo and Bean. Refund the receipt and refresh to verify the reversal.
+3. Add Suri, a cat with an RM28.75 recovery food request and fictional bill reference DEMO:SURI. Missing intake blocks a sponsor draft. Enter age 17 months, male, medium adult size, long fur, vaccination unknown, dewormed and sterilized, minor issue. At RM40 per listing the tree plan changes from RM71.88 to RM92.77. The proposed cap is RM46.38. The simple rule gives RM94.29. No proposal spends the current RM6.
+4. Switch languages or open the [local budget calculator](http://127.0.0.1:4173/funding/index.html). Its hypothetical monthly sponsor cap is independent of the active room.
+
+The server checks review terms and room revisions, expires pending approvals after ten minutes and limits repeat reviews. Bill references and intake belong to the shelter view. A recorded reference cannot prove a bill is genuine. Session identifiers, staff authentication, payment settlement, sponsor reconciliation and recovery need production review. Losing the browser cookie loses the corresponding role. The hosted demo has passed automated browser checks. Physical phone testing is still pending.

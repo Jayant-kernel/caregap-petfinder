@@ -1,0 +1,3483 @@
+{
+  "scope": "Synthetic month per 1,000 active users. Financial fields are integer MYR sen.",
+  "engine_sha256": "82091546056f19ae01ee964daa134fe4eb968851259920221026e725fcabe041",
+  "gift": 1000,
+  "need": 4000,
+  "fpx_fee": 125,
+  "tax_on_fee": 10,
+  "hourly_cost": 1500,
+  "thresholds": {
+    "base": {
+      "gifts": 2,
+      "previous": -1135,
+      "net": 730
+    },
+    "ten_small": {
+      "gifts": 3,
+      "previous": -870,
+      "net": 195
+    },
+    "no_sponsor": {
+      "gifts": 4,
+      "previous": -405,
+      "net": 460
+    },
+    "no_sponsor_staff": {
+      "gifts": 11,
+      "previous": -350,
+      "net": 515
+    },
+    "no_sponsor_host": {
+      "gifts": 10,
+      "previous": -215,
+      "net": 650
+    }
+  },
+  "scenarios": {
+    "ten_small": {
+      "gifts": 10,
+      "gap": 1200,
+      "cap": 5000,
+      "hours": 2,
+      "hosting": 0,
+      "refund": null,
+      "direct": 10000,
+      "sponsor": 2000,
+      "unused": 3000,
+      "donor_reversed": 0,
+      "match_reversed": 0,
+      "gross": 12000,
+      "fees": 1350,
+      "staff": 3000,
+      "inference": 0,
+      "costs": 4350,
+      "net": 7650,
+      "receipts": [
+        {
+          "id": "CG-001",
+          "target": "request-1",
+          "amount": 1000,
+          "match": 200,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-002",
+          "target": "request-2",
+          "amount": 1000,
+          "match": 200,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-003",
+          "target": "request-3",
+          "amount": 1000,
+          "match": 200,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-004",
+          "target": "request-4",
+          "amount": 1000,
+          "match": 200,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-005",
+          "target": "request-5",
+          "amount": 1000,
+          "match": 200,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-006",
+          "target": "request-6",
+          "amount": 1000,
+          "match": 200,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-007",
+          "target": "request-7",
+          "amount": 1000,
+          "match": 200,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-008",
+          "target": "request-8",
+          "amount": 1000,
+          "match": 200,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-009",
+          "target": "request-9",
+          "amount": 1000,
+          "match": 200,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-010",
+          "target": "request-10",
+          "amount": 1000,
+          "match": 200,
+          "refunded": false,
+          "remaining_gap": 0
+        }
+      ]
+    },
+    "base": {
+      "gifts": 10,
+      "gap": 2000,
+      "cap": 5000,
+      "hours": 2,
+      "hosting": 0,
+      "refund": null,
+      "direct": 10000,
+      "sponsor": 5000,
+      "unused": 0,
+      "donor_reversed": 0,
+      "match_reversed": 0,
+      "gross": 15000,
+      "fees": 1350,
+      "staff": 3000,
+      "inference": 0,
+      "costs": 4350,
+      "net": 10650,
+      "receipts": [
+        {
+          "id": "CG-001",
+          "target": "request-1",
+          "amount": 1000,
+          "match": 1000,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-002",
+          "target": "request-2",
+          "amount": 1000,
+          "match": 1000,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-003",
+          "target": "request-3",
+          "amount": 1000,
+          "match": 1000,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-004",
+          "target": "request-4",
+          "amount": 1000,
+          "match": 1000,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-005",
+          "target": "request-5",
+          "amount": 1000,
+          "match": 1000,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-006",
+          "target": "request-6",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-007",
+          "target": "request-7",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-008",
+          "target": "request-8",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-009",
+          "target": "request-9",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-010",
+          "target": "request-10",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        }
+      ]
+    },
+    "no_sponsor": {
+      "gifts": 10,
+      "gap": 2000,
+      "cap": 0,
+      "hours": 2,
+      "hosting": 0,
+      "refund": null,
+      "direct": 10000,
+      "sponsor": 0,
+      "unused": 0,
+      "donor_reversed": 0,
+      "match_reversed": 0,
+      "gross": 10000,
+      "fees": 1350,
+      "staff": 3000,
+      "inference": 0,
+      "costs": 4350,
+      "net": 5650,
+      "receipts": [
+        {
+          "id": "CG-001",
+          "target": "request-1",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-002",
+          "target": "request-2",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-003",
+          "target": "request-3",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-004",
+          "target": "request-4",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-005",
+          "target": "request-5",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-006",
+          "target": "request-6",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-007",
+          "target": "request-7",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-008",
+          "target": "request-8",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-009",
+          "target": "request-9",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-010",
+          "target": "request-10",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        }
+      ]
+    },
+    "low_conversion": {
+      "gifts": 3,
+      "gap": 2000,
+      "cap": 5000,
+      "hours": 2,
+      "hosting": 0,
+      "refund": null,
+      "direct": 3000,
+      "sponsor": 3000,
+      "unused": 2000,
+      "donor_reversed": 0,
+      "match_reversed": 0,
+      "gross": 6000,
+      "fees": 405,
+      "staff": 3000,
+      "inference": 0,
+      "costs": 3405,
+      "net": 2595,
+      "receipts": [
+        {
+          "id": "CG-001",
+          "target": "request-1",
+          "amount": 1000,
+          "match": 1000,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-002",
+          "target": "request-2",
+          "amount": 1000,
+          "match": 1000,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-003",
+          "target": "request-3",
+          "amount": 1000,
+          "match": 1000,
+          "refunded": false,
+          "remaining_gap": 0
+        }
+      ]
+    },
+    "hosting": {
+      "gifts": 10,
+      "gap": 2000,
+      "cap": 5000,
+      "hours": 2,
+      "hosting": 5000,
+      "refund": null,
+      "direct": 10000,
+      "sponsor": 5000,
+      "unused": 0,
+      "donor_reversed": 0,
+      "match_reversed": 0,
+      "gross": 15000,
+      "fees": 1350,
+      "staff": 3000,
+      "inference": 0,
+      "costs": 9350,
+      "net": 5650,
+      "receipts": [
+        {
+          "id": "CG-001",
+          "target": "request-1",
+          "amount": 1000,
+          "match": 1000,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-002",
+          "target": "request-2",
+          "amount": 1000,
+          "match": 1000,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-003",
+          "target": "request-3",
+          "amount": 1000,
+          "match": 1000,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-004",
+          "target": "request-4",
+          "amount": 1000,
+          "match": 1000,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-005",
+          "target": "request-5",
+          "amount": 1000,
+          "match": 1000,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-006",
+          "target": "request-6",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-007",
+          "target": "request-7",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-008",
+          "target": "request-8",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-009",
+          "target": "request-9",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-010",
+          "target": "request-10",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        }
+      ]
+    },
+    "combined_downside": {
+      "gifts": 3,
+      "gap": 2000,
+      "cap": 0,
+      "hours": 2,
+      "hosting": 5000,
+      "refund": null,
+      "direct": 3000,
+      "sponsor": 0,
+      "unused": 0,
+      "donor_reversed": 0,
+      "match_reversed": 0,
+      "gross": 3000,
+      "fees": 405,
+      "staff": 3000,
+      "inference": 0,
+      "costs": 8405,
+      "net": -5405,
+      "receipts": [
+        {
+          "id": "CG-001",
+          "target": "request-1",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-002",
+          "target": "request-2",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-003",
+          "target": "request-3",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        }
+      ]
+    },
+    "zero": {
+      "gifts": 0,
+      "gap": 2000,
+      "cap": 5000,
+      "hours": 2,
+      "hosting": 0,
+      "refund": null,
+      "direct": 0,
+      "sponsor": 0,
+      "unused": 5000,
+      "donor_reversed": 0,
+      "match_reversed": 0,
+      "gross": 0,
+      "fees": 0,
+      "staff": 3000,
+      "inference": 0,
+      "costs": 3000,
+      "net": -3000,
+      "receipts": []
+    },
+    "three": {
+      "gifts": 3,
+      "gap": 2000,
+      "cap": 0,
+      "hours": 2,
+      "hosting": 0,
+      "refund": null,
+      "direct": 3000,
+      "sponsor": 0,
+      "unused": 0,
+      "donor_reversed": 0,
+      "match_reversed": 0,
+      "gross": 3000,
+      "fees": 405,
+      "staff": 3000,
+      "inference": 0,
+      "costs": 3405,
+      "net": -405,
+      "receipts": [
+        {
+          "id": "CG-001",
+          "target": "request-1",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-002",
+          "target": "request-2",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-003",
+          "target": "request-3",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        }
+      ]
+    },
+    "four": {
+      "gifts": 4,
+      "gap": 2000,
+      "cap": 0,
+      "hours": 2,
+      "hosting": 0,
+      "refund": null,
+      "direct": 4000,
+      "sponsor": 0,
+      "unused": 0,
+      "donor_reversed": 0,
+      "match_reversed": 0,
+      "gross": 4000,
+      "fees": 540,
+      "staff": 3000,
+      "inference": 0,
+      "costs": 3540,
+      "net": 460,
+      "receipts": [
+        {
+          "id": "CG-001",
+          "target": "request-1",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-002",
+          "target": "request-2",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-003",
+          "target": "request-3",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-004",
+          "target": "request-4",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        }
+      ]
+    },
+    "one_refund": {
+      "gifts": 10,
+      "gap": 2000,
+      "cap": 5000,
+      "hours": 2,
+      "hosting": 0,
+      "refund": 1,
+      "direct": 9000,
+      "sponsor": 4000,
+      "unused": 1000,
+      "donor_reversed": 1000,
+      "match_reversed": 1000,
+      "gross": 13000,
+      "fees": 1350,
+      "staff": 3000,
+      "inference": 0,
+      "costs": 4350,
+      "net": 8650,
+      "receipts": [
+        {
+          "id": "CG-001",
+          "target": "request-1",
+          "amount": 1000,
+          "match": 1000,
+          "refunded": true,
+          "remaining_gap": 2000
+        },
+        {
+          "id": "CG-002",
+          "target": "request-2",
+          "amount": 1000,
+          "match": 1000,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-003",
+          "target": "request-3",
+          "amount": 1000,
+          "match": 1000,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-004",
+          "target": "request-4",
+          "amount": 1000,
+          "match": 1000,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-005",
+          "target": "request-5",
+          "amount": 1000,
+          "match": 1000,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-006",
+          "target": "request-6",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-007",
+          "target": "request-7",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-008",
+          "target": "request-8",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-009",
+          "target": "request-9",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-010",
+          "target": "request-10",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        }
+      ]
+    },
+    "small_gap": {
+      "gifts": 1,
+      "gap": 1200,
+      "cap": 5000,
+      "hours": 2,
+      "hosting": 0,
+      "refund": null,
+      "direct": 1000,
+      "sponsor": 200,
+      "unused": 4800,
+      "donor_reversed": 0,
+      "match_reversed": 0,
+      "gross": 1200,
+      "fees": 135,
+      "staff": 3000,
+      "inference": 0,
+      "costs": 3135,
+      "net": -1935,
+      "receipts": [
+        {
+          "id": "CG-001",
+          "target": "request-1",
+          "amount": 1000,
+          "match": 200,
+          "refunded": false,
+          "remaining_gap": 0
+        }
+      ]
+    },
+    "staff_stress": {
+      "gifts": 10,
+      "gap": 2000,
+      "cap": 5000,
+      "hours": 6,
+      "hosting": 0,
+      "refund": null,
+      "direct": 10000,
+      "sponsor": 5000,
+      "unused": 0,
+      "donor_reversed": 0,
+      "match_reversed": 0,
+      "gross": 15000,
+      "fees": 1350,
+      "staff": 9000,
+      "inference": 0,
+      "costs": 10350,
+      "net": 4650,
+      "receipts": [
+        {
+          "id": "CG-001",
+          "target": "request-1",
+          "amount": 1000,
+          "match": 1000,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-002",
+          "target": "request-2",
+          "amount": 1000,
+          "match": 1000,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-003",
+          "target": "request-3",
+          "amount": 1000,
+          "match": 1000,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-004",
+          "target": "request-4",
+          "amount": 1000,
+          "match": 1000,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-005",
+          "target": "request-5",
+          "amount": 1000,
+          "match": 1000,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-006",
+          "target": "request-6",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-007",
+          "target": "request-7",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-008",
+          "target": "request-8",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-009",
+          "target": "request-9",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-010",
+          "target": "request-10",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        }
+      ]
+    },
+    "partial_cap": {
+      "gifts": 10,
+      "gap": 2000,
+      "cap": 2500,
+      "hours": 2,
+      "hosting": 0,
+      "refund": null,
+      "direct": 10000,
+      "sponsor": 2500,
+      "unused": 0,
+      "donor_reversed": 0,
+      "match_reversed": 0,
+      "gross": 12500,
+      "fees": 1350,
+      "staff": 3000,
+      "inference": 0,
+      "costs": 4350,
+      "net": 8150,
+      "receipts": [
+        {
+          "id": "CG-001",
+          "target": "request-1",
+          "amount": 1000,
+          "match": 1000,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-002",
+          "target": "request-2",
+          "amount": 1000,
+          "match": 1000,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-003",
+          "target": "request-3",
+          "amount": 1000,
+          "match": 500,
+          "refunded": false,
+          "remaining_gap": 500
+        },
+        {
+          "id": "CG-004",
+          "target": "request-4",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-005",
+          "target": "request-5",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-006",
+          "target": "request-6",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-007",
+          "target": "request-7",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-008",
+          "target": "request-8",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-009",
+          "target": "request-9",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-010",
+          "target": "request-10",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        }
+      ]
+    },
+    "small_refund": {
+      "gifts": 10,
+      "gap": 1200,
+      "cap": 5000,
+      "hours": 2,
+      "hosting": 0,
+      "refund": 1,
+      "direct": 9000,
+      "sponsor": 1800,
+      "unused": 3200,
+      "donor_reversed": 1000,
+      "match_reversed": 200,
+      "gross": 10800,
+      "fees": 1350,
+      "staff": 3000,
+      "inference": 0,
+      "costs": 4350,
+      "net": 6450,
+      "receipts": [
+        {
+          "id": "CG-001",
+          "target": "request-1",
+          "amount": 1000,
+          "match": 200,
+          "refunded": true,
+          "remaining_gap": 1200
+        },
+        {
+          "id": "CG-002",
+          "target": "request-2",
+          "amount": 1000,
+          "match": 200,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-003",
+          "target": "request-3",
+          "amount": 1000,
+          "match": 200,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-004",
+          "target": "request-4",
+          "amount": 1000,
+          "match": 200,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-005",
+          "target": "request-5",
+          "amount": 1000,
+          "match": 200,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-006",
+          "target": "request-6",
+          "amount": 1000,
+          "match": 200,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-007",
+          "target": "request-7",
+          "amount": 1000,
+          "match": 200,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-008",
+          "target": "request-8",
+          "amount": 1000,
+          "match": 200,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-009",
+          "target": "request-9",
+          "amount": 1000,
+          "match": 200,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-010",
+          "target": "request-10",
+          "amount": 1000,
+          "match": 200,
+          "refunded": false,
+          "remaining_gap": 0
+        }
+      ]
+    },
+    "late_refund": {
+      "gifts": 10,
+      "gap": 2000,
+      "cap": 5000,
+      "hours": 2,
+      "hosting": 0,
+      "refund": 10,
+      "direct": 9000,
+      "sponsor": 5000,
+      "unused": 0,
+      "donor_reversed": 1000,
+      "match_reversed": 0,
+      "gross": 14000,
+      "fees": 1350,
+      "staff": 3000,
+      "inference": 0,
+      "costs": 4350,
+      "net": 9650,
+      "receipts": [
+        {
+          "id": "CG-001",
+          "target": "request-1",
+          "amount": 1000,
+          "match": 1000,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-002",
+          "target": "request-2",
+          "amount": 1000,
+          "match": 1000,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-003",
+          "target": "request-3",
+          "amount": 1000,
+          "match": 1000,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-004",
+          "target": "request-4",
+          "amount": 1000,
+          "match": 1000,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-005",
+          "target": "request-5",
+          "amount": 1000,
+          "match": 1000,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-006",
+          "target": "request-6",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-007",
+          "target": "request-7",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-008",
+          "target": "request-8",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-009",
+          "target": "request-9",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-010",
+          "target": "request-10",
+          "amount": 1000,
+          "match": 0,
+          "refunded": true,
+          "remaining_gap": 2000
+        }
+      ]
+    },
+    "small_staff": {
+      "gifts": 10,
+      "gap": 1200,
+      "cap": 5000,
+      "hours": 6,
+      "hosting": 0,
+      "refund": null,
+      "direct": 10000,
+      "sponsor": 2000,
+      "unused": 3000,
+      "donor_reversed": 0,
+      "match_reversed": 0,
+      "gross": 12000,
+      "fees": 1350,
+      "staff": 9000,
+      "inference": 0,
+      "costs": 10350,
+      "net": 1650,
+      "receipts": [
+        {
+          "id": "CG-001",
+          "target": "request-1",
+          "amount": 1000,
+          "match": 200,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-002",
+          "target": "request-2",
+          "amount": 1000,
+          "match": 200,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-003",
+          "target": "request-3",
+          "amount": 1000,
+          "match": 200,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-004",
+          "target": "request-4",
+          "amount": 1000,
+          "match": 200,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-005",
+          "target": "request-5",
+          "amount": 1000,
+          "match": 200,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-006",
+          "target": "request-6",
+          "amount": 1000,
+          "match": 200,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-007",
+          "target": "request-7",
+          "amount": 1000,
+          "match": 200,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-008",
+          "target": "request-8",
+          "amount": 1000,
+          "match": 200,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-009",
+          "target": "request-9",
+          "amount": 1000,
+          "match": 200,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-010",
+          "target": "request-10",
+          "amount": 1000,
+          "match": 200,
+          "refunded": false,
+          "remaining_gap": 0
+        }
+      ]
+    },
+    "no_sponsor_staff": {
+      "gifts": 10,
+      "gap": 2000,
+      "cap": 0,
+      "hours": 6,
+      "hosting": 0,
+      "refund": null,
+      "direct": 10000,
+      "sponsor": 0,
+      "unused": 0,
+      "donor_reversed": 0,
+      "match_reversed": 0,
+      "gross": 10000,
+      "fees": 1350,
+      "staff": 9000,
+      "inference": 0,
+      "costs": 10350,
+      "net": -350,
+      "receipts": [
+        {
+          "id": "CG-001",
+          "target": "request-1",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-002",
+          "target": "request-2",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-003",
+          "target": "request-3",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-004",
+          "target": "request-4",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-005",
+          "target": "request-5",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-006",
+          "target": "request-6",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-007",
+          "target": "request-7",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-008",
+          "target": "request-8",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-009",
+          "target": "request-9",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-010",
+          "target": "request-10",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        }
+      ]
+    },
+    "no_sponsor_host": {
+      "gifts": 10,
+      "gap": 2000,
+      "cap": 0,
+      "hours": 2,
+      "hosting": 5000,
+      "refund": null,
+      "direct": 10000,
+      "sponsor": 0,
+      "unused": 0,
+      "donor_reversed": 0,
+      "match_reversed": 0,
+      "gross": 10000,
+      "fees": 1350,
+      "staff": 3000,
+      "inference": 0,
+      "costs": 9350,
+      "net": 650,
+      "receipts": [
+        {
+          "id": "CG-001",
+          "target": "request-1",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-002",
+          "target": "request-2",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-003",
+          "target": "request-3",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-004",
+          "target": "request-4",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-005",
+          "target": "request-5",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-006",
+          "target": "request-6",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-007",
+          "target": "request-7",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-008",
+          "target": "request-8",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-009",
+          "target": "request-9",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        },
+        {
+          "id": "CG-010",
+          "target": "request-10",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 1000
+        }
+      ]
+    },
+    "exact_need": {
+      "gifts": 10,
+      "gap": 1000,
+      "cap": 5000,
+      "hours": 2,
+      "hosting": 0,
+      "refund": null,
+      "direct": 10000,
+      "sponsor": 0,
+      "unused": 5000,
+      "donor_reversed": 0,
+      "match_reversed": 0,
+      "gross": 10000,
+      "fees": 1350,
+      "staff": 3000,
+      "inference": 0,
+      "costs": 4350,
+      "net": 5650,
+      "receipts": [
+        {
+          "id": "CG-001",
+          "target": "request-1",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-002",
+          "target": "request-2",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-003",
+          "target": "request-3",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-004",
+          "target": "request-4",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-005",
+          "target": "request-5",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-006",
+          "target": "request-6",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-007",
+          "target": "request-7",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-008",
+          "target": "request-8",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-009",
+          "target": "request-9",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 0
+        },
+        {
+          "id": "CG-010",
+          "target": "request-10",
+          "amount": 1000,
+          "match": 0,
+          "refunded": false,
+          "remaining_gap": 0
+        }
+      ]
+    }
+  },
+  "pool_comparison": [
+    {
+      "pooled": 0,
+      "earmarked": 10,
+      "direct": 10000,
+      "sponsor": 2000,
+      "gross": 12000,
+      "unused": 3000,
+      "unmet": 6000,
+      "completed": 10,
+      "reached": 10,
+      "costs": 4350,
+      "net": 7650,
+      "receipts": [
+        {
+          "id": "CG-001",
+          "target": "animal-1",
+          "amount": 1000,
+          "match": 200,
+          "allocations": [
+            {
+              "id": "animal-1",
+              "amount": 1200
+            }
+          ],
+          "sponsorShares": [
+            200
+          ]
+        },
+        {
+          "id": "CG-002",
+          "target": "animal-2",
+          "amount": 1000,
+          "match": 200,
+          "allocations": [
+            {
+              "id": "animal-2",
+              "amount": 1200
+            }
+          ],
+          "sponsorShares": [
+            200
+          ]
+        },
+        {
+          "id": "CG-003",
+          "target": "animal-3",
+          "amount": 1000,
+          "match": 200,
+          "allocations": [
+            {
+              "id": "animal-3",
+              "amount": 1200
+            }
+          ],
+          "sponsorShares": [
+            200
+          ]
+        },
+        {
+          "id": "CG-004",
+          "target": "animal-4",
+          "amount": 1000,
+          "match": 200,
+          "allocations": [
+            {
+              "id": "animal-4",
+              "amount": 1200
+            }
+          ],
+          "sponsorShares": [
+            200
+          ]
+        },
+        {
+          "id": "CG-005",
+          "target": "animal-5",
+          "amount": 1000,
+          "match": 200,
+          "allocations": [
+            {
+              "id": "animal-5",
+              "amount": 1200
+            }
+          ],
+          "sponsorShares": [
+            200
+          ]
+        },
+        {
+          "id": "CG-006",
+          "target": "animal-6",
+          "amount": 1000,
+          "match": 200,
+          "allocations": [
+            {
+              "id": "animal-6",
+              "amount": 1200
+            }
+          ],
+          "sponsorShares": [
+            200
+          ]
+        },
+        {
+          "id": "CG-007",
+          "target": "animal-7",
+          "amount": 1000,
+          "match": 200,
+          "allocations": [
+            {
+              "id": "animal-7",
+              "amount": 1200
+            }
+          ],
+          "sponsorShares": [
+            200
+          ]
+        },
+        {
+          "id": "CG-008",
+          "target": "animal-8",
+          "amount": 1000,
+          "match": 200,
+          "allocations": [
+            {
+              "id": "animal-8",
+              "amount": 1200
+            }
+          ],
+          "sponsorShares": [
+            200
+          ]
+        },
+        {
+          "id": "CG-009",
+          "target": "animal-9",
+          "amount": 1000,
+          "match": 200,
+          "allocations": [
+            {
+              "id": "animal-9",
+              "amount": 1200
+            }
+          ],
+          "sponsorShares": [
+            200
+          ]
+        },
+        {
+          "id": "CG-010",
+          "target": "animal-10",
+          "amount": 1000,
+          "match": 200,
+          "allocations": [
+            {
+              "id": "animal-10",
+              "amount": 1200
+            }
+          ],
+          "sponsorShares": [
+            200
+          ]
+        }
+      ],
+      "remaining": [
+        {
+          "id": "animal-1",
+          "gap": 0
+        },
+        {
+          "id": "animal-2",
+          "gap": 0
+        },
+        {
+          "id": "animal-3",
+          "gap": 0
+        },
+        {
+          "id": "animal-4",
+          "gap": 0
+        },
+        {
+          "id": "animal-5",
+          "gap": 0
+        },
+        {
+          "id": "animal-6",
+          "gap": 0
+        },
+        {
+          "id": "animal-7",
+          "gap": 0
+        },
+        {
+          "id": "animal-8",
+          "gap": 0
+        },
+        {
+          "id": "animal-9",
+          "gap": 0
+        },
+        {
+          "id": "animal-10",
+          "gap": 0
+        },
+        {
+          "id": "animal-11",
+          "gap": 1200
+        },
+        {
+          "id": "animal-12",
+          "gap": 1200
+        },
+        {
+          "id": "animal-13",
+          "gap": 1200
+        },
+        {
+          "id": "animal-14",
+          "gap": 1200
+        },
+        {
+          "id": "animal-15",
+          "gap": 1200
+        }
+      ]
+    },
+    {
+      "pooled": 2,
+      "earmarked": 8,
+      "direct": 10000,
+      "sponsor": 3600,
+      "gross": 13600,
+      "unused": 1400,
+      "unmet": 4400,
+      "completed": 8,
+      "reached": 15,
+      "costs": 4350,
+      "net": 9250,
+      "receipts": [
+        {
+          "id": "CG-001",
+          "target": "animal-1",
+          "amount": 1000,
+          "match": 200,
+          "allocations": [
+            {
+              "id": "animal-1",
+              "amount": 1200
+            }
+          ],
+          "sponsorShares": [
+            200
+          ]
+        },
+        {
+          "id": "CG-002",
+          "target": "animal-2",
+          "amount": 1000,
+          "match": 200,
+          "allocations": [
+            {
+              "id": "animal-2",
+              "amount": 1200
+            }
+          ],
+          "sponsorShares": [
+            200
+          ]
+        },
+        {
+          "id": "CG-003",
+          "target": "animal-3",
+          "amount": 1000,
+          "match": 200,
+          "allocations": [
+            {
+              "id": "animal-3",
+              "amount": 1200
+            }
+          ],
+          "sponsorShares": [
+            200
+          ]
+        },
+        {
+          "id": "CG-004",
+          "target": "animal-4",
+          "amount": 1000,
+          "match": 200,
+          "allocations": [
+            {
+              "id": "animal-4",
+              "amount": 1200
+            }
+          ],
+          "sponsorShares": [
+            200
+          ]
+        },
+        {
+          "id": "CG-005",
+          "target": "animal-5",
+          "amount": 1000,
+          "match": 200,
+          "allocations": [
+            {
+              "id": "animal-5",
+              "amount": 1200
+            }
+          ],
+          "sponsorShares": [
+            200
+          ]
+        },
+        {
+          "id": "CG-006",
+          "target": "animal-6",
+          "amount": 1000,
+          "match": 200,
+          "allocations": [
+            {
+              "id": "animal-6",
+              "amount": 1200
+            }
+          ],
+          "sponsorShares": [
+            200
+          ]
+        },
+        {
+          "id": "CG-007",
+          "target": "animal-7",
+          "amount": 1000,
+          "match": 200,
+          "allocations": [
+            {
+              "id": "animal-7",
+              "amount": 1200
+            }
+          ],
+          "sponsorShares": [
+            200
+          ]
+        },
+        {
+          "id": "CG-008",
+          "target": "animal-8",
+          "amount": 1000,
+          "match": 200,
+          "allocations": [
+            {
+              "id": "animal-8",
+              "amount": 1200
+            }
+          ],
+          "sponsorShares": [
+            200
+          ]
+        },
+        {
+          "id": "CG-009",
+          "target": "pool",
+          "amount": 1000,
+          "match": 1000,
+          "allocations": [
+            {
+              "id": "animal-9",
+              "amount": 286
+            },
+            {
+              "id": "animal-10",
+              "amount": 286
+            },
+            {
+              "id": "animal-11",
+              "amount": 286
+            },
+            {
+              "id": "animal-12",
+              "amount": 286
+            },
+            {
+              "id": "animal-13",
+              "amount": 286
+            },
+            {
+              "id": "animal-14",
+              "amount": 285
+            },
+            {
+              "id": "animal-15",
+              "amount": 285
+            }
+          ],
+          "sponsorShares": [
+            143,
+            143,
+            143,
+            143,
+            143,
+            143,
+            142
+          ]
+        },
+        {
+          "id": "CG-010",
+          "target": "pool",
+          "amount": 1000,
+          "match": 1000,
+          "allocations": [
+            {
+              "id": "animal-9",
+              "amount": 286
+            },
+            {
+              "id": "animal-10",
+              "amount": 286
+            },
+            {
+              "id": "animal-11",
+              "amount": 286
+            },
+            {
+              "id": "animal-12",
+              "amount": 286
+            },
+            {
+              "id": "animal-13",
+              "amount": 286
+            },
+            {
+              "id": "animal-14",
+              "amount": 285
+            },
+            {
+              "id": "animal-15",
+              "amount": 285
+            }
+          ],
+          "sponsorShares": [
+            143,
+            143,
+            143,
+            143,
+            143,
+            143,
+            142
+          ]
+        }
+      ],
+      "remaining": [
+        {
+          "id": "animal-1",
+          "gap": 0
+        },
+        {
+          "id": "animal-2",
+          "gap": 0
+        },
+        {
+          "id": "animal-3",
+          "gap": 0
+        },
+        {
+          "id": "animal-4",
+          "gap": 0
+        },
+        {
+          "id": "animal-5",
+          "gap": 0
+        },
+        {
+          "id": "animal-6",
+          "gap": 0
+        },
+        {
+          "id": "animal-7",
+          "gap": 0
+        },
+        {
+          "id": "animal-8",
+          "gap": 0
+        },
+        {
+          "id": "animal-9",
+          "gap": 628
+        },
+        {
+          "id": "animal-10",
+          "gap": 628
+        },
+        {
+          "id": "animal-11",
+          "gap": 628
+        },
+        {
+          "id": "animal-12",
+          "gap": 628
+        },
+        {
+          "id": "animal-13",
+          "gap": 628
+        },
+        {
+          "id": "animal-14",
+          "gap": 630
+        },
+        {
+          "id": "animal-15",
+          "gap": 630
+        }
+      ]
+    },
+    {
+      "pooled": 5,
+      "earmarked": 5,
+      "direct": 10000,
+      "sponsor": 5000,
+      "gross": 15000,
+      "unused": 0,
+      "unmet": 3000,
+      "completed": 5,
+      "reached": 15,
+      "costs": 4350,
+      "net": 10650,
+      "receipts": [
+        {
+          "id": "CG-001",
+          "target": "animal-1",
+          "amount": 1000,
+          "match": 200,
+          "allocations": [
+            {
+              "id": "animal-1",
+              "amount": 1200
+            }
+          ],
+          "sponsorShares": [
+            200
+          ]
+        },
+        {
+          "id": "CG-002",
+          "target": "animal-2",
+          "amount": 1000,
+          "match": 200,
+          "allocations": [
+            {
+              "id": "animal-2",
+              "amount": 1200
+            }
+          ],
+          "sponsorShares": [
+            200
+          ]
+        },
+        {
+          "id": "CG-003",
+          "target": "animal-3",
+          "amount": 1000,
+          "match": 200,
+          "allocations": [
+            {
+              "id": "animal-3",
+              "amount": 1200
+            }
+          ],
+          "sponsorShares": [
+            200
+          ]
+        },
+        {
+          "id": "CG-004",
+          "target": "animal-4",
+          "amount": 1000,
+          "match": 200,
+          "allocations": [
+            {
+              "id": "animal-4",
+              "amount": 1200
+            }
+          ],
+          "sponsorShares": [
+            200
+          ]
+        },
+        {
+          "id": "CG-005",
+          "target": "animal-5",
+          "amount": 1000,
+          "match": 200,
+          "allocations": [
+            {
+              "id": "animal-5",
+              "amount": 1200
+            }
+          ],
+          "sponsorShares": [
+            200
+          ]
+        },
+        {
+          "id": "CG-006",
+          "target": "pool",
+          "amount": 1000,
+          "match": 1000,
+          "allocations": [
+            {
+              "id": "animal-6",
+              "amount": 200
+            },
+            {
+              "id": "animal-7",
+              "amount": 200
+            },
+            {
+              "id": "animal-8",
+              "amount": 200
+            },
+            {
+              "id": "animal-9",
+              "amount": 200
+            },
+            {
+              "id": "animal-10",
+              "amount": 200
+            },
+            {
+              "id": "animal-11",
+              "amount": 200
+            },
+            {
+              "id": "animal-12",
+              "amount": 200
+            },
+            {
+              "id": "animal-13",
+              "amount": 200
+            },
+            {
+              "id": "animal-14",
+              "amount": 200
+            },
+            {
+              "id": "animal-15",
+              "amount": 200
+            }
+          ],
+          "sponsorShares": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
+          ]
+        },
+        {
+          "id": "CG-007",
+          "target": "pool",
+          "amount": 1000,
+          "match": 1000,
+          "allocations": [
+            {
+              "id": "animal-6",
+              "amount": 200
+            },
+            {
+              "id": "animal-7",
+              "amount": 200
+            },
+            {
+              "id": "animal-8",
+              "amount": 200
+            },
+            {
+              "id": "animal-9",
+              "amount": 200
+            },
+            {
+              "id": "animal-10",
+              "amount": 200
+            },
+            {
+              "id": "animal-11",
+              "amount": 200
+            },
+            {
+              "id": "animal-12",
+              "amount": 200
+            },
+            {
+              "id": "animal-13",
+              "amount": 200
+            },
+            {
+              "id": "animal-14",
+              "amount": 200
+            },
+            {
+              "id": "animal-15",
+              "amount": 200
+            }
+          ],
+          "sponsorShares": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
+          ]
+        },
+        {
+          "id": "CG-008",
+          "target": "pool",
+          "amount": 1000,
+          "match": 1000,
+          "allocations": [
+            {
+              "id": "animal-6",
+              "amount": 200
+            },
+            {
+              "id": "animal-7",
+              "amount": 200
+            },
+            {
+              "id": "animal-8",
+              "amount": 200
+            },
+            {
+              "id": "animal-9",
+              "amount": 200
+            },
+            {
+              "id": "animal-10",
+              "amount": 200
+            },
+            {
+              "id": "animal-11",
+              "amount": 200
+            },
+            {
+              "id": "animal-12",
+              "amount": 200
+            },
+            {
+              "id": "animal-13",
+              "amount": 200
+            },
+            {
+              "id": "animal-14",
+              "amount": 200
+            },
+            {
+              "id": "animal-15",
+              "amount": 200
+            }
+          ],
+          "sponsorShares": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
+          ]
+        },
+        {
+          "id": "CG-009",
+          "target": "pool",
+          "amount": 1000,
+          "match": 1000,
+          "allocations": [
+            {
+              "id": "animal-6",
+              "amount": 200
+            },
+            {
+              "id": "animal-7",
+              "amount": 200
+            },
+            {
+              "id": "animal-8",
+              "amount": 200
+            },
+            {
+              "id": "animal-9",
+              "amount": 200
+            },
+            {
+              "id": "animal-10",
+              "amount": 200
+            },
+            {
+              "id": "animal-11",
+              "amount": 200
+            },
+            {
+              "id": "animal-12",
+              "amount": 200
+            },
+            {
+              "id": "animal-13",
+              "amount": 200
+            },
+            {
+              "id": "animal-14",
+              "amount": 200
+            },
+            {
+              "id": "animal-15",
+              "amount": 200
+            }
+          ],
+          "sponsorShares": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
+          ]
+        },
+        {
+          "id": "CG-010",
+          "target": "pool",
+          "amount": 1000,
+          "match": 0,
+          "allocations": [
+            {
+              "id": "animal-6",
+              "amount": 100
+            },
+            {
+              "id": "animal-7",
+              "amount": 100
+            },
+            {
+              "id": "animal-8",
+              "amount": 100
+            },
+            {
+              "id": "animal-9",
+              "amount": 100
+            },
+            {
+              "id": "animal-10",
+              "amount": 100
+            },
+            {
+              "id": "animal-11",
+              "amount": 100
+            },
+            {
+              "id": "animal-12",
+              "amount": 100
+            },
+            {
+              "id": "animal-13",
+              "amount": 100
+            },
+            {
+              "id": "animal-14",
+              "amount": 100
+            },
+            {
+              "id": "animal-15",
+              "amount": 100
+            }
+          ],
+          "sponsorShares": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "remaining": [
+        {
+          "id": "animal-1",
+          "gap": 0
+        },
+        {
+          "id": "animal-2",
+          "gap": 0
+        },
+        {
+          "id": "animal-3",
+          "gap": 0
+        },
+        {
+          "id": "animal-4",
+          "gap": 0
+        },
+        {
+          "id": "animal-5",
+          "gap": 0
+        },
+        {
+          "id": "animal-6",
+          "gap": 300
+        },
+        {
+          "id": "animal-7",
+          "gap": 300
+        },
+        {
+          "id": "animal-8",
+          "gap": 300
+        },
+        {
+          "id": "animal-9",
+          "gap": 300
+        },
+        {
+          "id": "animal-10",
+          "gap": 300
+        },
+        {
+          "id": "animal-11",
+          "gap": 300
+        },
+        {
+          "id": "animal-12",
+          "gap": 300
+        },
+        {
+          "id": "animal-13",
+          "gap": 300
+        },
+        {
+          "id": "animal-14",
+          "gap": 300
+        },
+        {
+          "id": "animal-15",
+          "gap": 300
+        }
+      ]
+    },
+    {
+      "pooled": 10,
+      "earmarked": 0,
+      "direct": 10000,
+      "sponsor": 5000,
+      "gross": 15000,
+      "unused": 0,
+      "unmet": 3000,
+      "completed": 0,
+      "reached": 15,
+      "costs": 4350,
+      "net": 10650,
+      "receipts": [
+        {
+          "id": "CG-001",
+          "target": "pool",
+          "amount": 1000,
+          "match": 1000,
+          "allocations": [
+            {
+              "id": "animal-1",
+              "amount": 134
+            },
+            {
+              "id": "animal-2",
+              "amount": 134
+            },
+            {
+              "id": "animal-3",
+              "amount": 134
+            },
+            {
+              "id": "animal-4",
+              "amount": 134
+            },
+            {
+              "id": "animal-5",
+              "amount": 134
+            },
+            {
+              "id": "animal-6",
+              "amount": 133
+            },
+            {
+              "id": "animal-7",
+              "amount": 133
+            },
+            {
+              "id": "animal-8",
+              "amount": 133
+            },
+            {
+              "id": "animal-9",
+              "amount": 133
+            },
+            {
+              "id": "animal-10",
+              "amount": 133
+            },
+            {
+              "id": "animal-11",
+              "amount": 133
+            },
+            {
+              "id": "animal-12",
+              "amount": 133
+            },
+            {
+              "id": "animal-13",
+              "amount": 133
+            },
+            {
+              "id": "animal-14",
+              "amount": 133
+            },
+            {
+              "id": "animal-15",
+              "amount": 133
+            }
+          ],
+          "sponsorShares": [
+            67,
+            67,
+            67,
+            67,
+            67,
+            67,
+            67,
+            67,
+            67,
+            67,
+            66,
+            66,
+            66,
+            66,
+            66
+          ]
+        },
+        {
+          "id": "CG-002",
+          "target": "pool",
+          "amount": 1000,
+          "match": 1000,
+          "allocations": [
+            {
+              "id": "animal-1",
+              "amount": 134
+            },
+            {
+              "id": "animal-2",
+              "amount": 134
+            },
+            {
+              "id": "animal-3",
+              "amount": 134
+            },
+            {
+              "id": "animal-4",
+              "amount": 134
+            },
+            {
+              "id": "animal-5",
+              "amount": 134
+            },
+            {
+              "id": "animal-6",
+              "amount": 133
+            },
+            {
+              "id": "animal-7",
+              "amount": 133
+            },
+            {
+              "id": "animal-8",
+              "amount": 133
+            },
+            {
+              "id": "animal-9",
+              "amount": 133
+            },
+            {
+              "id": "animal-10",
+              "amount": 133
+            },
+            {
+              "id": "animal-11",
+              "amount": 133
+            },
+            {
+              "id": "animal-12",
+              "amount": 133
+            },
+            {
+              "id": "animal-13",
+              "amount": 133
+            },
+            {
+              "id": "animal-14",
+              "amount": 133
+            },
+            {
+              "id": "animal-15",
+              "amount": 133
+            }
+          ],
+          "sponsorShares": [
+            67,
+            67,
+            67,
+            67,
+            67,
+            67,
+            67,
+            67,
+            67,
+            67,
+            66,
+            66,
+            66,
+            66,
+            66
+          ]
+        },
+        {
+          "id": "CG-003",
+          "target": "pool",
+          "amount": 1000,
+          "match": 1000,
+          "allocations": [
+            {
+              "id": "animal-1",
+              "amount": 134
+            },
+            {
+              "id": "animal-2",
+              "amount": 134
+            },
+            {
+              "id": "animal-3",
+              "amount": 134
+            },
+            {
+              "id": "animal-4",
+              "amount": 134
+            },
+            {
+              "id": "animal-5",
+              "amount": 134
+            },
+            {
+              "id": "animal-6",
+              "amount": 133
+            },
+            {
+              "id": "animal-7",
+              "amount": 133
+            },
+            {
+              "id": "animal-8",
+              "amount": 133
+            },
+            {
+              "id": "animal-9",
+              "amount": 133
+            },
+            {
+              "id": "animal-10",
+              "amount": 133
+            },
+            {
+              "id": "animal-11",
+              "amount": 133
+            },
+            {
+              "id": "animal-12",
+              "amount": 133
+            },
+            {
+              "id": "animal-13",
+              "amount": 133
+            },
+            {
+              "id": "animal-14",
+              "amount": 133
+            },
+            {
+              "id": "animal-15",
+              "amount": 133
+            }
+          ],
+          "sponsorShares": [
+            67,
+            67,
+            67,
+            67,
+            67,
+            67,
+            67,
+            67,
+            67,
+            67,
+            66,
+            66,
+            66,
+            66,
+            66
+          ]
+        },
+        {
+          "id": "CG-004",
+          "target": "pool",
+          "amount": 1000,
+          "match": 1000,
+          "allocations": [
+            {
+              "id": "animal-1",
+              "amount": 134
+            },
+            {
+              "id": "animal-2",
+              "amount": 134
+            },
+            {
+              "id": "animal-3",
+              "amount": 134
+            },
+            {
+              "id": "animal-4",
+              "amount": 134
+            },
+            {
+              "id": "animal-5",
+              "amount": 134
+            },
+            {
+              "id": "animal-6",
+              "amount": 133
+            },
+            {
+              "id": "animal-7",
+              "amount": 133
+            },
+            {
+              "id": "animal-8",
+              "amount": 133
+            },
+            {
+              "id": "animal-9",
+              "amount": 133
+            },
+            {
+              "id": "animal-10",
+              "amount": 133
+            },
+            {
+              "id": "animal-11",
+              "amount": 133
+            },
+            {
+              "id": "animal-12",
+              "amount": 133
+            },
+            {
+              "id": "animal-13",
+              "amount": 133
+            },
+            {
+              "id": "animal-14",
+              "amount": 133
+            },
+            {
+              "id": "animal-15",
+              "amount": 133
+            }
+          ],
+          "sponsorShares": [
+            67,
+            67,
+            67,
+            67,
+            67,
+            67,
+            67,
+            67,
+            67,
+            67,
+            66,
+            66,
+            66,
+            66,
+            66
+          ]
+        },
+        {
+          "id": "CG-005",
+          "target": "pool",
+          "amount": 1000,
+          "match": 1000,
+          "allocations": [
+            {
+              "id": "animal-1",
+              "amount": 134
+            },
+            {
+              "id": "animal-2",
+              "amount": 134
+            },
+            {
+              "id": "animal-3",
+              "amount": 134
+            },
+            {
+              "id": "animal-4",
+              "amount": 134
+            },
+            {
+              "id": "animal-5",
+              "amount": 134
+            },
+            {
+              "id": "animal-6",
+              "amount": 133
+            },
+            {
+              "id": "animal-7",
+              "amount": 133
+            },
+            {
+              "id": "animal-8",
+              "amount": 133
+            },
+            {
+              "id": "animal-9",
+              "amount": 133
+            },
+            {
+              "id": "animal-10",
+              "amount": 133
+            },
+            {
+              "id": "animal-11",
+              "amount": 133
+            },
+            {
+              "id": "animal-12",
+              "amount": 133
+            },
+            {
+              "id": "animal-13",
+              "amount": 133
+            },
+            {
+              "id": "animal-14",
+              "amount": 133
+            },
+            {
+              "id": "animal-15",
+              "amount": 133
+            }
+          ],
+          "sponsorShares": [
+            67,
+            67,
+            67,
+            67,
+            67,
+            67,
+            67,
+            67,
+            67,
+            67,
+            66,
+            66,
+            66,
+            66,
+            66
+          ]
+        },
+        {
+          "id": "CG-006",
+          "target": "pool",
+          "amount": 1000,
+          "match": 0,
+          "allocations": [
+            {
+              "id": "animal-1",
+              "amount": 67
+            },
+            {
+              "id": "animal-2",
+              "amount": 67
+            },
+            {
+              "id": "animal-3",
+              "amount": 67
+            },
+            {
+              "id": "animal-4",
+              "amount": 67
+            },
+            {
+              "id": "animal-5",
+              "amount": 67
+            },
+            {
+              "id": "animal-6",
+              "amount": 67
+            },
+            {
+              "id": "animal-7",
+              "amount": 67
+            },
+            {
+              "id": "animal-8",
+              "amount": 67
+            },
+            {
+              "id": "animal-9",
+              "amount": 67
+            },
+            {
+              "id": "animal-10",
+              "amount": 67
+            },
+            {
+              "id": "animal-11",
+              "amount": 66
+            },
+            {
+              "id": "animal-12",
+              "amount": 66
+            },
+            {
+              "id": "animal-13",
+              "amount": 66
+            },
+            {
+              "id": "animal-14",
+              "amount": 66
+            },
+            {
+              "id": "animal-15",
+              "amount": 66
+            }
+          ],
+          "sponsorShares": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "CG-007",
+          "target": "pool",
+          "amount": 1000,
+          "match": 0,
+          "allocations": [
+            {
+              "id": "animal-1",
+              "amount": 67
+            },
+            {
+              "id": "animal-2",
+              "amount": 67
+            },
+            {
+              "id": "animal-3",
+              "amount": 67
+            },
+            {
+              "id": "animal-4",
+              "amount": 67
+            },
+            {
+              "id": "animal-5",
+              "amount": 67
+            },
+            {
+              "id": "animal-6",
+              "amount": 67
+            },
+            {
+              "id": "animal-7",
+              "amount": 67
+            },
+            {
+              "id": "animal-8",
+              "amount": 67
+            },
+            {
+              "id": "animal-9",
+              "amount": 67
+            },
+            {
+              "id": "animal-10",
+              "amount": 67
+            },
+            {
+              "id": "animal-11",
+              "amount": 66
+            },
+            {
+              "id": "animal-12",
+              "amount": 66
+            },
+            {
+              "id": "animal-13",
+              "amount": 66
+            },
+            {
+              "id": "animal-14",
+              "amount": 66
+            },
+            {
+              "id": "animal-15",
+              "amount": 66
+            }
+          ],
+          "sponsorShares": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "CG-008",
+          "target": "pool",
+          "amount": 1000,
+          "match": 0,
+          "allocations": [
+            {
+              "id": "animal-1",
+              "amount": 67
+            },
+            {
+              "id": "animal-2",
+              "amount": 67
+            },
+            {
+              "id": "animal-3",
+              "amount": 67
+            },
+            {
+              "id": "animal-4",
+              "amount": 67
+            },
+            {
+              "id": "animal-5",
+              "amount": 67
+            },
+            {
+              "id": "animal-6",
+              "amount": 67
+            },
+            {
+              "id": "animal-7",
+              "amount": 67
+            },
+            {
+              "id": "animal-8",
+              "amount": 67
+            },
+            {
+              "id": "animal-9",
+              "amount": 67
+            },
+            {
+              "id": "animal-10",
+              "amount": 67
+            },
+            {
+              "id": "animal-11",
+              "amount": 66
+            },
+            {
+              "id": "animal-12",
+              "amount": 66
+            },
+            {
+              "id": "animal-13",
+              "amount": 66
+            },
+            {
+              "id": "animal-14",
+              "amount": 66
+            },
+            {
+              "id": "animal-15",
+              "amount": 66
+            }
+          ],
+          "sponsorShares": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "CG-009",
+          "target": "pool",
+          "amount": 1000,
+          "match": 0,
+          "allocations": [
+            {
+              "id": "animal-1",
+              "amount": 67
+            },
+            {
+              "id": "animal-2",
+              "amount": 67
+            },
+            {
+              "id": "animal-3",
+              "amount": 67
+            },
+            {
+              "id": "animal-4",
+              "amount": 67
+            },
+            {
+              "id": "animal-5",
+              "amount": 67
+            },
+            {
+              "id": "animal-6",
+              "amount": 67
+            },
+            {
+              "id": "animal-7",
+              "amount": 67
+            },
+            {
+              "id": "animal-8",
+              "amount": 67
+            },
+            {
+              "id": "animal-9",
+              "amount": 67
+            },
+            {
+              "id": "animal-10",
+              "amount": 67
+            },
+            {
+              "id": "animal-11",
+              "amount": 66
+            },
+            {
+              "id": "animal-12",
+              "amount": 66
+            },
+            {
+              "id": "animal-13",
+              "amount": 66
+            },
+            {
+              "id": "animal-14",
+              "amount": 66
+            },
+            {
+              "id": "animal-15",
+              "amount": 66
+            }
+          ],
+          "sponsorShares": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "CG-010",
+          "target": "pool",
+          "amount": 1000,
+          "match": 0,
+          "allocations": [
+            {
+              "id": "animal-1",
+              "amount": 67
+            },
+            {
+              "id": "animal-2",
+              "amount": 67
+            },
+            {
+              "id": "animal-3",
+              "amount": 67
+            },
+            {
+              "id": "animal-4",
+              "amount": 67
+            },
+            {
+              "id": "animal-5",
+              "amount": 67
+            },
+            {
+              "id": "animal-6",
+              "amount": 67
+            },
+            {
+              "id": "animal-7",
+              "amount": 67
+            },
+            {
+              "id": "animal-8",
+              "amount": 67
+            },
+            {
+              "id": "animal-9",
+              "amount": 67
+            },
+            {
+              "id": "animal-10",
+              "amount": 67
+            },
+            {
+              "id": "animal-11",
+              "amount": 66
+            },
+            {
+              "id": "animal-12",
+              "amount": 66
+            },
+            {
+              "id": "animal-13",
+              "amount": 66
+            },
+            {
+              "id": "animal-14",
+              "amount": 66
+            },
+            {
+              "id": "animal-15",
+              "amount": 66
+            }
+          ],
+          "sponsorShares": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "remaining": [
+        {
+          "id": "animal-1",
+          "gap": 195
+        },
+        {
+          "id": "animal-2",
+          "gap": 195
+        },
+        {
+          "id": "animal-3",
+          "gap": 195
+        },
+        {
+          "id": "animal-4",
+          "gap": 195
+        },
+        {
+          "id": "animal-5",
+          "gap": 195
+        },
+        {
+          "id": "animal-6",
+          "gap": 200
+        },
+        {
+          "id": "animal-7",
+          "gap": 200
+        },
+        {
+          "id": "animal-8",
+          "gap": 200
+        },
+        {
+          "id": "animal-9",
+          "gap": 200
+        },
+        {
+          "id": "animal-10",
+          "gap": 200
+        },
+        {
+          "id": "animal-11",
+          "gap": 205
+        },
+        {
+          "id": "animal-12",
+          "gap": 205
+        },
+        {
+          "id": "animal-13",
+          "gap": 205
+        },
+        {
+          "id": "animal-14",
+          "gap": 205
+        },
+        {
+          "id": "animal-15",
+          "gap": 205
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "caregap-shared",
+  "private": true,
+  "dependencies": {
+    "qrcode-generator": "2.0.4"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "jsqr": "1.4.0",
+    "miniflare": "4.20260730.0"
+  }
+}

@@ -4,7 +4,25 @@
 
 Milo needs RM12 more for food. If a donor offers RM10 and a sponsor has RM6 left, only RM2 of the sponsor budget should be used. CareGap shows where each sen goes and lets a shelter plan ahead for animals still waiting after 30 days.
 
-## Try it in a minute
+## Try the shared demo
+
+[Open a shelter room](https://caregap-shared.jayantmcom.workers.dev/). Use fictional details only. The room expires after seven days. Send Luna's donor link to two separate browser profiles and review RM10 in both. Confirm one gift. The second donor must see the revised match before confirming. Refund the first gift and check the shelter balance. [See the walkthrough](shared/README.md).
+
+### Run locally
+
+Use Node.js 24 and npm from the repository root. The browser check uses Chrome.
+
+```sh
+npm ci --prefix shared --ignore-scripts --no-audit --no-fund
+npm ci --prefix tests --ignore-scripts --no-audit --no-fund
+node --test tests/shared.test.cjs tests/sponsor.test.cjs funding-lab/replay.test.cjs experiments/funding-stress/stress.test.cjs experiments/funding-stress/rooms.test.cjs
+node tests/shared-worker.cjs
+node shared/server.cjs
+```
+
+The hosted demo keeps sponsor balances separate by room. Run `node shared/server.cjs --linked` locally to simulate a monthly cap across two rooms. See the [room comparison](experiments/funding-stress/ROOMS.md) and [budget calculator](funding-lab/README.md). All transfers are simulated.
+
+## Try the offline version in a minute
 
 1. Review the default RM10 gift. Confirm it, open the receipt and refund it. Check that RM6 is available to match again.
 2. In the shared fund, enter RM60. The sponsor adds RM6. The three requests receive RM50, RM8 and RM8. Inspect each source before confirming. Sponsor shares are proportional to those totals. Leftover sen go to the largest fractional remainders, breaking ties in allocation order.
@@ -16,7 +34,7 @@ All requests are fictional. Payments, sponsor commitments and verification are s
 
 The [evaluation plan](experiments/FREEZE.md) fixes the model and comparator. Grouping by rescuer avoids putting the same rescuer in training and evaluation. On 2,634 historical listings from 1,119 reserved rescuers, average absolute error in the count waiting past day 30 fell from 0.72728 to 0.69736 listings per rescuer. Brier loss improved, while ten-bin calibration error increased. The data can include profiles updated after intake and listings from different dates. These are proxies for planning. We have no measured increase in donations.
 
-Staff set urgency independently. See the [simulated policy comparison](experiments/policy.md) for the tradeoff between reaching urgent cases and finishing requests. The [monthly scenarios](experiments/economics.json) use integer sen per 1,000 active users. Ten RM10 gifts and a RM50 match less RM33 assumed costs leave RM117. With three gifts, no sponsor and RM50 hosting, the projected loss is RM50.90. These are assumptions.
+Staff set urgency independently. See the [simulated policy comparison](experiments/policy.md) for the tradeoff between reaching urgent cases and finishing requests. The [monthly scenarios](experiments/economics.json) use integer sen per 1,000 active users. Ten RM10 gifts toward ten RM12 gaps use RM20 of a RM50 pledge. After RM13.50 in fees and RM30 in staff time, RM76.50 remains. With RM20 gaps, the full pledge is used and RM106.50 remains. With three gifts, no sponsor and RM50 hosting, the projected loss is RM54.05. These are assumptions.
 
 ## Reproduce the analysis
 

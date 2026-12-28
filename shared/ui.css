@@ -1,0 +1,76 @@
+* { box-sizing:border-box }
+:root { --ink:#153e35; --green:#14604c; --muted:#51675f; --line:#d7dfd6; --rust:#a04128 }
+body { margin:0; background:#faf9f3; color:var(--ink); font:16px/1.5 "Segoe UI",Arial,sans-serif; font-variant-numeric:tabular-nums }
+[hidden] { display:none!important }
+a { color:var(--green); font-weight:650 }
+header { border-bottom:1px solid var(--line); background:#fffef9; font-size:14px }
+header .row { padding-block:18px }
+.brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); font:bold 29px Georgia,serif; letter-spacing:-1.5px }
+.wrap { width:min(1060px,90%); margin-inline:auto }
+.row,nav { display:flex; flex-wrap:wrap; gap:10px; align-items:center }
+.row { justify-content:space-between }
+main { padding-block:clamp(22px,4vw,54px); min-height:60vh }
+.grid { display:grid; grid-template-columns:1.22fr 1fr; align-items:start; gap:30px }
+.stack { display:grid; gap:15px; min-width:0 }
+.grid>*,.stack>*,.row>*,nav a { min-width:0; overflow-wrap:anywhere }
+#welcome { align-items:center; padding-block:6vh; gap:6vw }
+#welcome .stack { gap:24px; max-width:490px }
+#welcome h1 { font-size:clamp(44px,6vw,84px) }
+#welcome p:not(.label) { font-size:19px }
+#sample { border-radius:50% 50% 24px 24px; overflow:hidden }
+h1,h2,h3,p { margin:0 }
+h1,h2 { font-family:Georgia,serif; font-weight:500; letter-spacing:-.04em; line-height:1.1 }
+h1 { font-size:clamp(40px,4vw,56px) }
+h2 { font-size:30px }
+em,#close,#error { color:var(--rust) }
+.label { color:var(--green); font-size:13px; text-transform:uppercase; letter-spacing:.13em; font-weight:750 }
+small,footer,#funded { color:var(--muted); font-size:14px }
+.sheet { background:white; border-radius:24px; border:1px solid var(--line); box-shadow:0 5px 14px #33442506; overflow:hidden }
+.pad { padding:clamp(18px,3vw,30px) }
+.art svg { display:block; width:100%; height:auto }
+nav { margin:15px 0 24px }
+input,button,select,nav a { padding:10px 14px; border:1px solid #98ada3; border-radius:12px; min-height:44px; font:inherit; color:var(--ink); background:white }
+button,nav a { font-size:15px; font-weight:650; cursor:pointer; text-decoration:none }
+nav a { border-radius:30px; padding-inline:21px }
+button:hover,nav a:hover { border-color:var(--green); background:#eaf2e8 }
+.primary,nav a[aria-current] { background:var(--green); color:white; border-color:var(--green) }
+.primary:hover,nav a[aria-current]:hover { background:var(--ink) }
+button:disabled { opacity:.6; cursor:default }
+label { font-weight:600 }
+input:not([type=checkbox]),select { display:block; width:100%; margin-top:6px; font-weight:400; min-width:0 }
+input[type=checkbox] { vertical-align:middle; min-height:20px; width:20px; accent-color:var(--green) }
+:focus-visible { outline:3px solid #b24917; outline-offset:3px }
+#status,#sponsor,#notice:not(:empty) { background:#eaf2e8; border-radius:12px; padding:10px 14px }
+#notice:not(:empty),#error:not(:empty) { margin-bottom:20px }
+#error:not(:empty) { padding:14px; border:1px solid var(--rust); border-radius:12px; background:#fff2e7 }
+progress { width:100%; accent-color:var(--green); height:18px }
+#remaining { font-size:22px }
+#tools,#history { margin-top:30px }
+#planning {margin-top:30px}
+.intake-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+.plan-result{background:#fff2cf;color:#62430d;border-radius:14px;padding:16px}
+.plan-result strong{font:700 26px Georgia,serif}
+.allocation-row{border-top:1px solid var(--line);padding-top:9px}
+.allocation-row strong{display:block}
+#tools,footer,#receipts .row { border-top:1px solid var(--line); padding-block:20px }
+#tools .row { justify-content:start }
+#receipts .row p { flex:1 1 230px }
+@media(max-width:760px) {
+  .intake-fields{grid-template-columns:1fr}
+  header .row { padding-block:12px }
+  header .row > span { order:1; width:100% }
+  .brand { font-size:24px; gap:6px }
+  .brand svg { width:30px; height:30px }
+  #language { max-width:50%; padding-inline:6px }
+  .grid { grid-template-columns:100%; gap:20px }
+  #welcome { padding-block:0 }
+  #sample { order:-1; max-width:360px; margin:auto; width:100% }
+  #picture svg { max-height:230px }
+  #picture { background:#faf9f3 }
+  #welcome .stack { gap:16px }
+  .wrap { width:92% }
+  nav { gap:6px }
+  nav a { padding-inline:14px }
+}
+
+#qr { width: min(100%, 320px); margin: auto; image-rendering: pixelated }

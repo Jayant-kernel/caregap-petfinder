@@ -1,0 +1,9 @@
+{
+  "name": "caregap-shared",
+  "main": "bundle.mjs",
+  "compatibility_date": "2026-08-06",
+  "workers_dev": true,
+  "preview_urls": false,
+  "durable_objects": {"bindings":[{"name":"ROOMS","class_name":"Campaign"}]},
+  "migrations": [{"tag":"v1","new_sqlite_classes":["Campaign"]}]
+}

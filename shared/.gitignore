@@ -1,0 +1,6 @@
+data/
+node_modules/
+worker/bundle.mjs
+worker/.wrangler/
+worker/phone-qr.svg
+worker/phone-qr.png

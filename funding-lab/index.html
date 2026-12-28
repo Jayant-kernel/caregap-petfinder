@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CareGap | What can a sponsor actually match?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf9f3;color:#153e35;font:16px/1.5 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(990px,91%);margin:2rem auto 4rem}
+header,summary,.pair{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+header{border-bottom:1px solid #ccd5ce;padding-bottom:1rem}
+strong{font: bold 1.45rem Georgia,serif}
+small{font-size:.87rem;color:#47655c}
+h1,h2,h3{font:normal clamp(2rem,5vw,3.7rem)/1.09 Georgia,serif;letter-spacing:-.03em;margin:.8em 0 .3em}
+h2{font-size:1.75rem}h3{font-size:1.4rem;margin-top:0}
+#comparison article h2{font-size:1.4rem;margin-top:0}
+p{max-width:78ch}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.4rem 0}
+article,section,details{border:1px solid #d0dcd4;background:#fff;border-radius:18px;padding:clamp(1rem,3vw,1.6rem)}
+.bar{height:16px;background:#e3ece5;border-radius:8px;margin-top:.8rem;overflow:hidden}
+.bar i{display:block;background:#14604c;height:100%}
+.bar.small i{background:#a34524}
+.pair{gap:.4rem;border-bottom:1px solid #e1e9e4;padding:.5rem 0}
+.pair:last-child{border:0}
+select,summary{min-height:46px;cursor:pointer;font:inherit;color:inherit}
+select{padding:8px;width:100%;border:1px solid #608071;border-radius:8px;background:white;margin-top:.5rem}
+input{display:block;width:100%;padding:10px;border:1px solid #608071;border-radius:8px;font:inherit;color:inherit;margin-top:6px}
+button{min-height:46px;padding:10px 18px;border:0;border-radius:8px;background:#14604c;color:white;font:inherit;font-weight:650;cursor:pointer}
+a{color:#14604c;font-weight:650}
+:focus-visible{outline:3px solid #a34524;outline-offset:4px}
+label,summary{font-weight:650}
+details{margin-top:1rem;padding:.7rem 1.1rem}summary{display:list-item;padding:.7rem 0}
+output{display:block;font:bold 1.8rem Georgia,serif;margin-top:.3rem}
+#cost{color:#a34524}
+footer{margin-top:1.6rem}
+@media(max-width:640px){.grid{grid-template-columns:1fr}main{margin-top:1rem}header{gap:.3rem}}
+</style>
+<main>
+<header><strong>CareGap</strong><small>Simulated month · 1,000 active users · No payments</small></header>
+<h1>How far does RM50 go?</h1>
+<p>Ten donors offer RM10 each to ten different verified requests. A sponsor can match each gift up to the need still open after the gift, with RM50 available across the month.</p>
+<div class="grid" id="comparison"></div>
+<p>Both months assume RM13.50 in processing and RM30 for two hours of staff time. The shelter would need a separate operating budget to keep each full gift and match earmarked for care.</p>
+<section aria-labelledby="stress">
+<h2 id="stress">Test another month</h2>
+<label for="scenario">Choose a replay</label>
+<select id="scenario"></select>
+<details id="custom"><summary>Use your own assumptions</summary>
+<form id="calculator">
+<div class="grid">
+<label for="gifts">Successful RM10 gifts<input id="gifts" type="number" min="0" max="100" step="1" value="10" required></label>
+<label for="gap">Opening gap per request (RM)<input id="gap" type="number" min="10" max="40" step=".01" value="12" required></label>
+<label for="cap">Sponsor pledge (RM)<input id="cap" type="number" min="0" max="1000" step=".01" value="50" required></label>
+<label for="hours">Monthly staff hours<input id="hours" type="number" min="0" max="24" step="1" value="2" required></label>
+<label for="hosting">Monthly hosting (RM)<input id="hosting" type="number" min="0" max="1000" step=".01" value="0" required></label>
+</div>
+<button type="submit">Replay this month</button>
+<p id="calc-error" role="alert"></p>
+</form>
+</details>
+<div aria-live="polite" aria-atomic="true">
+<p id="inputs"></p>
+<div class="grid">
+<div id="money"></div>
+<div id="cost"></div>
+</div>
+<small>Gross earmarks less operating costs</small>
+<output id="net" for="scenario"></output>
+<p id="note"></p>
+</div>
+<details><summary>Follow each simulated receipt</summary>
+<small>Amounts show the original gift and match. A reversal restores both and leaves the original processing fee in the projection.</small>
+<div id="trace"></div></details>
+</section>
+<h2>When do contributions cover overhead?</h2>
+<p>With free hosting and two staff hours, four unmatched gifts yield RM4.60 after costs. Three leave a RM4.05 deficit. Six staff hours raise that threshold to eleven gifts. This economic threshold cannot authorize spending earmarked funds.</p>
+<section aria-labelledby="pool-title">
+<h2 id="pool-title">When donors choose the shared fund</h2>
+<p>Hold the same fifteen RM12 requests, ten RM10 gifts and RM50 pledge fixed. Each pooled gift is explicitly approved by its donor. Earmarked gifts arrive first.</p>
+<label for="pool-count">Number of ten donors who choose the pool <span id="pool-count-label">5</span></label>
+<input id="pool-count" type="range" min="0" max="10" value="5" step="1">
+<div class="grid" id="pool-comparison" aria-live="polite"></div>
+<p>Equal sharing can spread support across more animals and leave more bills partly funded. It suits divisible care such as food. A procedure may require full funding. Participation, gift order and eligible demand are assumed here.</p>
+</section>
+<footer><small>Local simulation · 26 December 2026. Every scenario replays the CareGap funding engine. The projected consumer FPX fee is RM1.25 plus RM0.10 tax per successful gift. Staff time is valued at RM15 per hour. Browser inference and sponsor transfers are assumed free. Costs exclude disputes, extra support and persistent infrastructure. No provider approval, signed sponsor, actual donor response or staff time was observed.</small></footer>
+</main>
+<script>// Single-session simulator. No payment credentials, external calls or persistence.
+(() => {
+  'use strict';
+  const quotes = new WeakMap();
+  const changed = 'The funding details changed. Review a new quote before confirming.';
+
+  function sen(n) {
+    if (!Number.isSafeInteger(n) || n < 0)
+      throw new Error('Use a non-negative amount with at most two decimal places.');
+    return n;
+  }
+
+  function gap(c) {
+    if (typeof c.closed !== 'boolean' || !Number.isSafeInteger(c.ageDays) || c.ageDays < 0)
+      throw new Error('Check the request status and days since verification.');
+    const due = Math.max(0, sen(c.need) - sen(c.funded));
+    return c.closed || c.ageDays > 7 ? 0 : due;
+  }
+
+  function check(cases, sponsor) {
+    const seen = new Set();
+    sen(sponsor);
+    for (const c of cases) {
+      if (typeof c.id !== 'string' || !c.id.trim() || c.id === 'pool' || seen.has(c.id))
+        throw new Error('Each request needs a unique identifier.');
+      seen.add(c.id);
+      if (typeof c.urgent !== 'boolean') throw new Error('Check the shelter urgency selection.');
+      gap(c);
+    }
+  }
+
+  function create(cases, sponsor) {
+    check(cases, sponsor);
+    return { cases: cases.map(c => ({...c})), sponsor, receipts: [] };
+  }
+
+  // Within a priority tier every case gets equal shares up to its need.
+  // Allocate spare sen in list order. Recompute if a small gap fills early.
+  function split(cases, total) {
+    const allocations = [];
+    for (const urgent of [true, false]) {
+      const rows = cases.filter(c => c.urgent === urgent && gap(c) > 0)
+        .map(c => ({id: c.id, cap: gap(c), amount: 0}));
+      let active = rows;
+      while (total && active.length) {
+        const share = Math.floor(total / active.length);
+        const extra = share === 0 ? total : 0;
+        active.forEach((row, i) => {
+          const add = Math.min(row.cap - row.amount, share + (i < extra ? 1 : 0));
+          row.amount += add;
+          total -= add;
+        });
+        active = active.filter(row => row.amount < row.cap);
+      }
+      for (const {id, amount} of rows) {
+        if (amount) allocations.push(Object.freeze({id, amount}));
+      }
+    }
+    if (total) throw new Error('The requested amount cannot be allocated.');
+    return Object.freeze(allocations);
+  }
+
+  // Attribute the match in proportion to each approved allocation. Use exact
+  // products even when two safe integer amounts multiply beyond Number precision.
+  function attributeMatch(allocations, match, total) {
+    const denominator = BigInt(total);
+    const fractions = [];
+    const shares = allocations.map(({amount}, index) => {
+      const product = BigInt(amount) * BigInt(match);
+      fractions.push({index, remainder: Number(product % denominator)});
+      return Number(product / denominator);
+    });
+    const spare = match - shares.reduce((sum, n) => sum + n, 0);
+    // Award remaining sen by largest remainder, breaking ties in allocation order.
+    fractions.sort((a, b) => b.remainder - a.remainder || a.index - b.index);
+    for (let i = 0; i < spare; i++) shares[fractions[i].index]++;
+    return Object.freeze(shares);
+  }
+
+  // Snapshot the approved terms, including every pool recipient, before settlement.
+  function terms(state) {
+    check(state.cases, state.sponsor);
+    return JSON.stringify([
+      state.sponsor, state.receipts.map(r => [r.id, r.refunded]),
+      state.cases.map(c => [c.id, c.name, c.reason, c.need, c.funded, c.closed, c.ageDays, c.urgent])
+    ]);
+  }
+
+  function quote(state, target, amount) {
+    if (!sen(amount)) throw new Error('Enter a gift of at least RM0.01.');
+    const snapshot = terms(state);
+    const cases = state.cases.filter(c => target === 'pool' || target === c.id);
+    const limit = cases.reduce((sum, c) => sen(sum + gap(c)), 0);
+    if (!limit) throw new Error('No verified, open need remains for this selection.');
+    if (amount > limit) throw new Error('The gift exceeds the remaining need. Enter a smaller amount.');
+    const match = Math.min(amount, state.sponsor, limit - amount);
+    const allocations = split(cases, amount + match);
+    const purposes = Object.freeze(allocations.map(a => cases.find(c => c.id === a.id).reason || 'Care'));
+    const sponsorShares = attributeMatch(allocations, match, amount + match);
+    const offer = Object.freeze({target, amount, match, allocations, purposes, sponsorShares});
+    quotes.set(offer, {state, snapshot});
+    return offer;
+  }
+
+  function commit(state, offer) {
+    const consent = quotes.get(offer);
+    if (consent?.state !== state) throw new Error('This quote is invalid or already used.');
+    quotes.delete(offer);
+    if (consent.snapshot !== terms(state)) throw new Error(changed);
+    const id = 'CG-' + String(state.receipts.length + 1).padStart(3, '0');
+    const receipt = Object.freeze({...offer, id, refunded: false});
+    for (const a of receipt.allocations) state.cases.find(c => c.id === a.id).funded += a.amount;
+    state.sponsor -= receipt.match;
+    state.receipts.push(receipt);
+    return receipt;
+  }
+
+  function refund(state, id) {
+    const index = state.receipts.findIndex(r => r.id === id);
+    if (index < 0) throw new Error('Choose an existing receipt.');
+    const receipt = state.receipts[index];
+    if (receipt.refunded) return receipt;
+    check(state.cases, state.sponsor);
+    const sponsor = sen(state.sponsor + receipt.match);
+    const changes = receipt.allocations.map(a => {
+      const c = state.cases.find(c => c.id === a.id);
+      if (!c || c.funded < a.amount)
+        throw new Error('Balances changed. Reconcile this receipt before refunding.');
+      return {c, amount: a.amount};
+    });
+    for (const {c, amount} of changes) c.funded -= amount;
+    state.sponsor = sponsor;
+    state.receipts[index] = Object.freeze({...receipt, refunded: true});
+    return state.receipts[index];
+  }
+
+  globalThis.Funds = Object.freeze({create, gap, quote, commit, refund});
+})();
+</script>
+<script>'use strict';
+// Shared Node/browser implementation. Amounts are integer sen.
+(() => {
+  const {create, quote, commit, refund: reverse, gap: openGap} = globalThis.Funds;
+  const GIFT = 1000, NEED = 4000, FPX = 125, TAX = 10, HOURLY = 1500;
+  const sum = (rows, key) => rows.reduce((n, row) => n + row[key], 0);
+  function check(condition) {
+    if (!condition) throw Error('Replay did not reconcile.');
+  }
+  function replay({gifts=10, gap=2000, cap=5000, hours=2, hosting=0, refund=null}={}) {
+    if (![gifts, gap, cap, hours, hosting].every(n => Number.isSafeInteger(n) && n >= 0)
+        || gifts > 1000 || gap < GIFT || gap > NEED
+        || (refund !== null && (!Number.isInteger(refund) || refund < 1 || refund > gifts))) {
+      throw new RangeError('Check the count, eligible opening gap, costs and refund position.');
+    }
+    const staff = HOURLY * hours, fees = gifts * (FPX + TAX), costs = staff + fees + hosting;
+    if (!Number.isSafeInteger(costs)) throw new RangeError('Unsafe total');
+    const cases = Array.from({length:gifts}, (_, i) => ({
+      id:'request-' + (i + 1), reason:'Food', need:NEED, funded:NEED-gap,
+      urgent:false, ageDays:1, closed:false
+    }));
+    const state = create(cases, cap);
+    for (const c of cases) {
+      const receipt = commit(state, quote(state, c.id, GIFT));
+      check(receipt.allocations.length === 1 && receipt.allocations[0].id === c.id &&
+        receipt.allocations[0].amount === GIFT + receipt.match);
+      check(receipt.sponsorShares.length === 1 && receipt.sponsorShares[0] === receipt.match);
+      check(state.sponsor >= 0);
+    }
+    if (refund !== null) {
+      const id = state.receipts[refund - 1].id;
+      const once = reverse(state, id);
+      check(reverse(state, id) === once);
+    }
+    const receipts = state.receipts.map(({id,target,amount,match,refunded}, i) => {
+      const remaining_gap = openGap(state.cases[i]);
+      check(gap - remaining_gap === (refunded ? 0 : amount + match));
+      return {id,target,amount,match,refunded,remaining_gap};
+    });
+    const undone = receipts.filter(r => r.refunded), live = receipts.filter(r => !r.refunded);
+    const direct = sum(live, 'amount'), sponsor = sum(live, 'match'), gross = direct + sponsor;
+    check(cap - state.sponsor === sponsor);
+    check(sum(state.cases, 'funded') - sum(cases, 'funded') === gross);
+    return {gifts,gap,cap,hours,hosting,refund,direct,sponsor,unused:state.sponsor,
+      donor_reversed:sum(undone,'amount'),match_reversed:sum(undone,'match'),gross,fees,staff,
+      inference:0,costs,net:gross-costs,receipts};
+  }
+  function breakEven({gap,cap,hours,hosting}) {
+    const at = gifts => replay({gap,cap,hours,hosting,gifts}).net;
+    let previous = at(0);
+    if (previous >= 0) return {gifts:0,previous:null,net:previous};
+    for (let gifts=1;gifts<=1000;gifts++) {
+      const net=at(gifts);
+      if (net>=0) return {gifts,previous,net};
+      previous=net;
+    }
+    return null;
+  }
+  // Fixed inventory and gift stream, with donor-approved pool participation.
+  // Earmarked gifts arrive first. The pool gifts are opt-in, never redirected.
+  function comparePool(pooled) {
+    if(!Number.isInteger(pooled)||pooled<0||pooled>10) throw new RangeError('Choose 0–10 pool gifts.');
+    const cases=Array.from({length:15},(_,i)=>({
+      id:'animal-'+(i+1),reason:'Food',need:4000,funded:2800,urgent:false,ageDays:1,closed:false
+    }));
+    const state=create(cases,5000);
+    const earmarked=10-pooled;
+    for(let i=0;i<10;i++) {
+      const target=i<earmarked?cases[i].id:'pool';
+      commit(state,quote(state,target,GIFT));
+    }
+    const receipts=state.receipts.map(({id,target,amount,match,allocations,sponsorShares})=>
+      ({id,target,amount,match,allocations,sponsorShares}));
+    const direct=sum(receipts,'amount'),sponsor=sum(receipts,'match'),gross=direct+sponsor;
+    const remaining=state.cases.map(c=>({id:c.id,gap:openGap(c)}));
+    const unmet=sum(remaining,'gap');
+    check(gross+unmet===18000);
+    check(direct===10000 && sponsor+state.sponsor===5000);
+    return {pooled,earmarked,direct,sponsor,gross,unused:state.sponsor,unmet,
+      completed:remaining.filter(c=>c.gap===0).length,
+      reached:remaining.filter(c=>c.gap<1200).length,
+      costs:4350,net:gross-4350,receipts,remaining};
+  }
+  const api=Object.freeze({replay,breakEven,comparePool});
+  if(typeof module!=='undefined')module.exports=api;
+  else globalThis.FundingReplay=api;
+})();
+</script>
+<script>
+const data = {"scope":"Synthetic month per 1,000 active users. Financial fields are integer MYR sen.","engine_sha256":"82091546056f19ae01ee964daa134fe4eb968851259920221026e725fcabe041","gift":1000,"need":4000,"fpx_fee":125,"tax_on_fee":10,"hourly_cost":1500,"thresholds":{"base":{"gifts":2,"previous":-1135,"net":730},"ten_small":{"gifts":3,"previous":-870,"net":195},"no_sponsor":{"gifts":4,"previous":-405,"net":460},"no_sponsor_staff":{"gifts":11,"previous":-350,"net":515},"no_sponsor_host":{"gifts":10,"previous":-215,"net":650}},"scenarios":{"ten_small":{"gifts":10,"gap":1200,"cap":5000,"hours":2,"hosting":0,"refund":null,"direct":10000,"sponsor":2000,"unused":3000,"donor_reversed":0,"match_reversed":0,"gross":12000,"fees":1350,"staff":3000,"inference":0,"costs":4350,"net":7650,"receipts":[{"id":"CG-001","target":"request-1","amount":1000,"match":200,"refunded":false,"remaining_gap":0},{"id":"CG-002","target":"request-2","amount":1000,"match":200,"refunded":false,"remaining_gap":0},{"id":"CG-003","target":"request-3","amount":1000,"match":200,"refunded":false,"remaining_gap":0},{"id":"CG-004","target":"request-4","amount":1000,"match":200,"refunded":false,"remaining_gap":0},{"id":"CG-005","target":"request-5","amount":1000,"match":200,"refunded":false,"remaining_gap":0},{"id":"CG-006","target":"request-6","amount":1000,"match":200,"refunded":false,"remaining_gap":0},{"id":"CG-007","target":"request-7","amount":1000,"match":200,"refunded":false,"remaining_gap":0},{"id":"CG-008","target":"request-8","amount":1000,"match":200,"refunded":false,"remaining_gap":0},{"id":"CG-009","target":"request-9","amount":1000,"match":200,"refunded":false,"remaining_gap":0},{"id":"CG-010","target":"request-10","amount":1000,"match":200,"refunded":false,"remaining_gap":0}]},"base":{"gifts":10,"gap":2000,"cap":5000,"hours":2,"hosting":0,"refund":null,"direct":10000,"sponsor":5000,"unused":0,"donor_reversed":0,"match_reversed":0,"gross":15000,"fees":1350,"staff":3000,"inference":0,"costs":4350,"net":10650,"receipts":[{"id":"CG-001","target":"request-1","amount":1000,"match":1000,"refunded":false,"remaining_gap":0},{"id":"CG-002","target":"request-2","amount":1000,"match":1000,"refunded":false,"remaining_gap":0},{"id":"CG-003","target":"request-3","amount":1000,"match":1000,"refunded":false,"remaining_gap":0},{"id":"CG-004","target":"request-4","amount":1000,"match":1000,"refunded":false,"remaining_gap":0},{"id":"CG-005","target":"request-5","amount":1000,"match":1000,"refunded":false,"remaining_gap":0},{"id":"CG-006","target":"request-6","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-007","target":"request-7","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-008","target":"request-8","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-009","target":"request-9","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-010","target":"request-10","amount":1000,"match":0,"refunded":false,"remaining_gap":1000}]},"no_sponsor":{"gifts":10,"gap":2000,"cap":0,"hours":2,"hosting":0,"refund":null,"direct":10000,"sponsor":0,"unused":0,"donor_reversed":0,"match_reversed":0,"gross":10000,"fees":1350,"staff":3000,"inference":0,"costs":4350,"net":5650,"receipts":[{"id":"CG-001","target":"request-1","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-002","target":"request-2","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-003","target":"request-3","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-004","target":"request-4","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-005","target":"request-5","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-006","target":"request-6","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-007","target":"request-7","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-008","target":"request-8","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-009","target":"request-9","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-010","target":"request-10","amount":1000,"match":0,"refunded":false,"remaining_gap":1000}]},"low_conversion":{"gifts":3,"gap":2000,"cap":5000,"hours":2,"hosting":0,"refund":null,"direct":3000,"sponsor":3000,"unused":2000,"donor_reversed":0,"match_reversed":0,"gross":6000,"fees":405,"staff":3000,"inference":0,"costs":3405,"net":2595,"receipts":[{"id":"CG-001","target":"request-1","amount":1000,"match":1000,"refunded":false,"remaining_gap":0},{"id":"CG-002","target":"request-2","amount":1000,"match":1000,"refunded":false,"remaining_gap":0},{"id":"CG-003","target":"request-3","amount":1000,"match":1000,"refunded":false,"remaining_gap":0}]},"hosting":{"gifts":10,"gap":2000,"cap":5000,"hours":2,"hosting":5000,"refund":null,"direct":10000,"sponsor":5000,"unused":0,"donor_reversed":0,"match_reversed":0,"gross":15000,"fees":1350,"staff":3000,"inference":0,"costs":9350,"net":5650,"receipts":[{"id":"CG-001","target":"request-1","amount":1000,"match":1000,"refunded":false,"remaining_gap":0},{"id":"CG-002","target":"request-2","amount":1000,"match":1000,"refunded":false,"remaining_gap":0},{"id":"CG-003","target":"request-3","amount":1000,"match":1000,"refunded":false,"remaining_gap":0},{"id":"CG-004","target":"request-4","amount":1000,"match":1000,"refunded":false,"remaining_gap":0},{"id":"CG-005","target":"request-5","amount":1000,"match":1000,"refunded":false,"remaining_gap":0},{"id":"CG-006","target":"request-6","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-007","target":"request-7","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-008","target":"request-8","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-009","target":"request-9","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-010","target":"request-10","amount":1000,"match":0,"refunded":false,"remaining_gap":1000}]},"combined_downside":{"gifts":3,"gap":2000,"cap":0,"hours":2,"hosting":5000,"refund":null,"direct":3000,"sponsor":0,"unused":0,"donor_reversed":0,"match_reversed":0,"gross":3000,"fees":405,"staff":3000,"inference":0,"costs":8405,"net":-5405,"receipts":[{"id":"CG-001","target":"request-1","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-002","target":"request-2","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-003","target":"request-3","amount":1000,"match":0,"refunded":false,"remaining_gap":1000}]},"zero":{"gifts":0,"gap":2000,"cap":5000,"hours":2,"hosting":0,"refund":null,"direct":0,"sponsor":0,"unused":5000,"donor_reversed":0,"match_reversed":0,"gross":0,"fees":0,"staff":3000,"inference":0,"costs":3000,"net":-3000,"receipts":[]},"three":{"gifts":3,"gap":2000,"cap":0,"hours":2,"hosting":0,"refund":null,"direct":3000,"sponsor":0,"unused":0,"donor_reversed":0,"match_reversed":0,"gross":3000,"fees":405,"staff":3000,"inference":0,"costs":3405,"net":-405,"receipts":[{"id":"CG-001","target":"request-1","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-002","target":"request-2","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-003","target":"request-3","amount":1000,"match":0,"refunded":false,"remaining_gap":1000}]},"four":{"gifts":4,"gap":2000,"cap":0,"hours":2,"hosting":0,"refund":null,"direct":4000,"sponsor":0,"unused":0,"donor_reversed":0,"match_reversed":0,"gross":4000,"fees":540,"staff":3000,"inference":0,"costs":3540,"net":460,"receipts":[{"id":"CG-001","target":"request-1","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-002","target":"request-2","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-003","target":"request-3","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-004","target":"request-4","amount":1000,"match":0,"refunded":false,"remaining_gap":1000}]},"one_refund":{"gifts":10,"gap":2000,"cap":5000,"hours":2,"hosting":0,"refund":1,"direct":9000,"sponsor":4000,"unused":1000,"donor_reversed":1000,"match_reversed":1000,"gross":13000,"fees":1350,"staff":3000,"inference":0,"costs":4350,"net":8650,"receipts":[{"id":"CG-001","target":"request-1","amount":1000,"match":1000,"refunded":true,"remaining_gap":2000},{"id":"CG-002","target":"request-2","amount":1000,"match":1000,"refunded":false,"remaining_gap":0},{"id":"CG-003","target":"request-3","amount":1000,"match":1000,"refunded":false,"remaining_gap":0},{"id":"CG-004","target":"request-4","amount":1000,"match":1000,"refunded":false,"remaining_gap":0},{"id":"CG-005","target":"request-5","amount":1000,"match":1000,"refunded":false,"remaining_gap":0},{"id":"CG-006","target":"request-6","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-007","target":"request-7","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-008","target":"request-8","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-009","target":"request-9","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-010","target":"request-10","amount":1000,"match":0,"refunded":false,"remaining_gap":1000}]},"small_gap":{"gifts":1,"gap":1200,"cap":5000,"hours":2,"hosting":0,"refund":null,"direct":1000,"sponsor":200,"unused":4800,"donor_reversed":0,"match_reversed":0,"gross":1200,"fees":135,"staff":3000,"inference":0,"costs":3135,"net":-1935,"receipts":[{"id":"CG-001","target":"request-1","amount":1000,"match":200,"refunded":false,"remaining_gap":0}]},"staff_stress":{"gifts":10,"gap":2000,"cap":5000,"hours":6,"hosting":0,"refund":null,"direct":10000,"sponsor":5000,"unused":0,"donor_reversed":0,"match_reversed":0,"gross":15000,"fees":1350,"staff":9000,"inference":0,"costs":10350,"net":4650,"receipts":[{"id":"CG-001","target":"request-1","amount":1000,"match":1000,"refunded":false,"remaining_gap":0},{"id":"CG-002","target":"request-2","amount":1000,"match":1000,"refunded":false,"remaining_gap":0},{"id":"CG-003","target":"request-3","amount":1000,"match":1000,"refunded":false,"remaining_gap":0},{"id":"CG-004","target":"request-4","amount":1000,"match":1000,"refunded":false,"remaining_gap":0},{"id":"CG-005","target":"request-5","amount":1000,"match":1000,"refunded":false,"remaining_gap":0},{"id":"CG-006","target":"request-6","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-007","target":"request-7","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-008","target":"request-8","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-009","target":"request-9","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-010","target":"request-10","amount":1000,"match":0,"refunded":false,"remaining_gap":1000}]},"partial_cap":{"gifts":10,"gap":2000,"cap":2500,"hours":2,"hosting":0,"refund":null,"direct":10000,"sponsor":2500,"unused":0,"donor_reversed":0,"match_reversed":0,"gross":12500,"fees":1350,"staff":3000,"inference":0,"costs":4350,"net":8150,"receipts":[{"id":"CG-001","target":"request-1","amount":1000,"match":1000,"refunded":false,"remaining_gap":0},{"id":"CG-002","target":"request-2","amount":1000,"match":1000,"refunded":false,"remaining_gap":0},{"id":"CG-003","target":"request-3","amount":1000,"match":500,"refunded":false,"remaining_gap":500},{"id":"CG-004","target":"request-4","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-005","target":"request-5","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-006","target":"request-6","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-007","target":"request-7","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-008","target":"request-8","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-009","target":"request-9","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-010","target":"request-10","amount":1000,"match":0,"refunded":false,"remaining_gap":1000}]},"small_refund":{"gifts":10,"gap":1200,"cap":5000,"hours":2,"hosting":0,"refund":1,"direct":9000,"sponsor":1800,"unused":3200,"donor_reversed":1000,"match_reversed":200,"gross":10800,"fees":1350,"staff":3000,"inference":0,"costs":4350,"net":6450,"receipts":[{"id":"CG-001","target":"request-1","amount":1000,"match":200,"refunded":true,"remaining_gap":1200},{"id":"CG-002","target":"request-2","amount":1000,"match":200,"refunded":false,"remaining_gap":0},{"id":"CG-003","target":"request-3","amount":1000,"match":200,"refunded":false,"remaining_gap":0},{"id":"CG-004","target":"request-4","amount":1000,"match":200,"refunded":false,"remaining_gap":0},{"id":"CG-005","target":"request-5","amount":1000,"match":200,"refunded":false,"remaining_gap":0},{"id":"CG-006","target":"request-6","amount":1000,"match":200,"refunded":false,"remaining_gap":0},{"id":"CG-007","target":"request-7","amount":1000,"match":200,"refunded":false,"remaining_gap":0},{"id":"CG-008","target":"request-8","amount":1000,"match":200,"refunded":false,"remaining_gap":0},{"id":"CG-009","target":"request-9","amount":1000,"match":200,"refunded":false,"remaining_gap":0},{"id":"CG-010","target":"request-10","amount":1000,"match":200,"refunded":false,"remaining_gap":0}]},"late_refund":{"gifts":10,"gap":2000,"cap":5000,"hours":2,"hosting":0,"refund":10,"direct":9000,"sponsor":5000,"unused":0,"donor_reversed":1000,"match_reversed":0,"gross":14000,"fees":1350,"staff":3000,"inference":0,"costs":4350,"net":9650,"receipts":[{"id":"CG-001","target":"request-1","amount":1000,"match":1000,"refunded":false,"remaining_gap":0},{"id":"CG-002","target":"request-2","amount":1000,"match":1000,"refunded":false,"remaining_gap":0},{"id":"CG-003","target":"request-3","amount":1000,"match":1000,"refunded":false,"remaining_gap":0},{"id":"CG-004","target":"request-4","amount":1000,"match":1000,"refunded":false,"remaining_gap":0},{"id":"CG-005","target":"request-5","amount":1000,"match":1000,"refunded":false,"remaining_gap":0},{"id":"CG-006","target":"request-6","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-007","target":"request-7","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-008","target":"request-8","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-009","target":"request-9","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-010","target":"request-10","amount":1000,"match":0,"refunded":true,"remaining_gap":2000}]},"small_staff":{"gifts":10,"gap":1200,"cap":5000,"hours":6,"hosting":0,"refund":null,"direct":10000,"sponsor":2000,"unused":3000,"donor_reversed":0,"match_reversed":0,"gross":12000,"fees":1350,"staff":9000,"inference":0,"costs":10350,"net":1650,"receipts":[{"id":"CG-001","target":"request-1","amount":1000,"match":200,"refunded":false,"remaining_gap":0},{"id":"CG-002","target":"request-2","amount":1000,"match":200,"refunded":false,"remaining_gap":0},{"id":"CG-003","target":"request-3","amount":1000,"match":200,"refunded":false,"remaining_gap":0},{"id":"CG-004","target":"request-4","amount":1000,"match":200,"refunded":false,"remaining_gap":0},{"id":"CG-005","target":"request-5","amount":1000,"match":200,"refunded":false,"remaining_gap":0},{"id":"CG-006","target":"request-6","amount":1000,"match":200,"refunded":false,"remaining_gap":0},{"id":"CG-007","target":"request-7","amount":1000,"match":200,"refunded":false,"remaining_gap":0},{"id":"CG-008","target":"request-8","amount":1000,"match":200,"refunded":false,"remaining_gap":0},{"id":"CG-009","target":"request-9","amount":1000,"match":200,"refunded":false,"remaining_gap":0},{"id":"CG-010","target":"request-10","amount":1000,"match":200,"refunded":false,"remaining_gap":0}]},"no_sponsor_staff":{"gifts":10,"gap":2000,"cap":0,"hours":6,"hosting":0,"refund":null,"direct":10000,"sponsor":0,"unused":0,"donor_reversed":0,"match_reversed":0,"gross":10000,"fees":1350,"staff":9000,"inference":0,"costs":10350,"net":-350,"receipts":[{"id":"CG-001","target":"request-1","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-002","target":"request-2","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-003","target":"request-3","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-004","target":"request-4","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-005","target":"request-5","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-006","target":"request-6","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-007","target":"request-7","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-008","target":"request-8","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-009","target":"request-9","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-010","target":"request-10","amount":1000,"match":0,"refunded":false,"remaining_gap":1000}]},"no_sponsor_host":{"gifts":10,"gap":2000,"cap":0,"hours":2,"hosting":5000,"refund":null,"direct":10000,"sponsor":0,"unused":0,"donor_reversed":0,"match_reversed":0,"gross":10000,"fees":1350,"staff":3000,"inference":0,"costs":9350,"net":650,"receipts":[{"id":"CG-001","target":"request-1","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-002","target":"request-2","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-003","target":"request-3","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-004","target":"request-4","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-005","target":"request-5","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-006","target":"request-6","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-007","target":"request-7","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-008","target":"request-8","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-009","target":"request-9","amount":1000,"match":0,"refunded":false,"remaining_gap":1000},{"id":"CG-010","target":"request-10","amount":1000,"match":0,"refunded":false,"remaining_gap":1000}]},"exact_need":{"gifts":10,"gap":1000,"cap":5000,"hours":2,"hosting":0,"refund":null,"direct":10000,"sponsor":0,"unused":5000,"donor_reversed":0,"match_reversed":0,"gross":10000,"fees":1350,"staff":3000,"inference":0,"costs":4350,"net":5650,"receipts":[{"id":"CG-001","target":"request-1","amount":1000,"match":0,"refunded":false,"remaining_gap":0},{"id":"CG-002","target":"request-2","amount":1000,"match":0,"refunded":false,"remaining_gap":0},{"id":"CG-003","target":"request-3","amount":1000,"match":0,"refunded":false,"remaining_gap":0},{"id":"CG-004","target":"request-4","amount":1000,"match":0,"refunded":false,"remaining_gap":0},{"id":"CG-005","target":"request-5","amount":1000,"match":0,"refunded":false,"remaining_gap":0},{"id":"CG-006","target":"request-6","amount":1000,"match":0,"refunded":false,"remaining_gap":0},{"id":"CG-007","target":"request-7","amount":1000,"match":0,"refunded":false,"remaining_gap":0},{"id":"CG-008","target":"request-8","amount":1000,"match":0,"refunded":false,"remaining_gap":0},{"id":"CG-009","target":"request-9","amount":1000,"match":0,"refunded":false,"remaining_gap":0},{"id":"CG-010","target":"request-10","amount":1000,"match":0,"refunded":false,"remaining_gap":0}]}},"pool_comparison":[{"pooled":0,"earmarked":10,"direct":10000,"sponsor":2000,"gross":12000,"unused":3000,"unmet":6000,"completed":10,"reached":10,"costs":4350,"net":7650,"receipts":[{"id":"CG-001","target":"animal-1","amount":1000,"match":200,"allocations":[{"id":"animal-1","amount":1200}],"sponsorShares":[200]},{"id":"CG-002","target":"animal-2","amount":1000,"match":200,"allocations":[{"id":"animal-2","amount":1200}],"sponsorShares":[200]},{"id":"CG-003","target":"animal-3","amount":1000,"match":200,"allocations":[{"id":"animal-3","amount":1200}],"sponsorShares":[200]},{"id":"CG-004","target":"animal-4","amount":1000,"match":200,"allocations":[{"id":"animal-4","amount":1200}],"sponsorShares":[200]},{"id":"CG-005","target":"animal-5","amount":1000,"match":200,"allocations":[{"id":"animal-5","amount":1200}],"sponsorShares":[200]},{"id":"CG-006","target":"animal-6","amount":1000,"match":200,"allocations":[{"id":"animal-6","amount":1200}],"sponsorShares":[200]},{"id":"CG-007","target":"animal-7","amount":1000,"match":200,"allocations":[{"id":"animal-7","amount":1200}],"sponsorShares":[200]},{"id":"CG-008","target":"animal-8","amount":1000,"match":200,"allocations":[{"id":"animal-8","amount":1200}],"sponsorShares":[200]},{"id":"CG-009","target":"animal-9","amount":1000,"match":200,"allocations":[{"id":"animal-9","amount":1200}],"sponsorShares":[200]},{"id":"CG-010","target":"animal-10","amount":1000,"match":200,"allocations":[{"id":"animal-10","amount":1200}],"sponsorShares":[200]}],"remaining":[{"id":"animal-1","gap":0},{"id":"animal-2","gap":0},{"id":"animal-3","gap":0},{"id":"animal-4","gap":0},{"id":"animal-5","gap":0},{"id":"animal-6","gap":0},{"id":"animal-7","gap":0},{"id":"animal-8","gap":0},{"id":"animal-9","gap":0},{"id":"animal-10","gap":0},{"id":"animal-11","gap":1200},{"id":"animal-12","gap":1200},{"id":"animal-13","gap":1200},{"id":"animal-14","gap":1200},{"id":"animal-15","gap":1200}]},{"pooled":2,"earmarked":8,"direct":10000,"sponsor":3600,"gross":13600,"unused":1400,"unmet":4400,"completed":8,"reached":15,"costs":4350,"net":9250,"receipts":[{"id":"CG-001","target":"animal-1","amount":1000,"match":200,"allocations":[{"id":"animal-1","amount":1200}],"sponsorShares":[200]},{"id":"CG-002","target":"animal-2","amount":1000,"match":200,"allocations":[{"id":"animal-2","amount":1200}],"sponsorShares":[200]},{"id":"CG-003","target":"animal-3","amount":1000,"match":200,"allocations":[{"id":"animal-3","amount":1200}],"sponsorShares":[200]},{"id":"CG-004","target":"animal-4","amount":1000,"match":200,"allocations":[{"id":"animal-4","amount":1200}],"sponsorShares":[200]},{"id":"CG-005","target":"animal-5","amount":1000,"match":200,"allocations":[{"id":"animal-5","amount":1200}],"sponsorShares":[200]},{"id":"CG-006","target":"animal-6","amount":1000,"match":200,"allocations":[{"id":"animal-6","amount":1200}],"sponsorShares":[200]},{"id":"CG-007","target":"animal-7","amount":1000,"match":200,"allocations":[{"id":"animal-7","amount":1200}],"sponsorShares":[200]},{"id":"CG-008","target":"animal-8","amount":1000,"match":200,"allocations":[{"id":"animal-8","amount":1200}],"sponsorShares":[200]},{"id":"CG-009","target":"pool","amount":1000,"match":1000,"allocations":[{"id":"animal-9","amount":286},{"id":"animal-10","amount":286},{"id":"animal-11","amount":286},{"id":"animal-12","amount":286},{"id":"animal-13","amount":286},{"id":"animal-14","amount":285},{"id":"animal-15","amount":285}],"sponsorShares":[143,143,143,143,143,143,142]},{"id":"CG-010","target":"pool","amount":1000,"match":1000,"allocations":[{"id":"animal-9","amount":286},{"id":"animal-10","amount":286},{"id":"animal-11","amount":286},{"id":"animal-12","amount":286},{"id":"animal-13","amount":286},{"id":"animal-14","amount":285},{"id":"animal-15","amount":285}],"sponsorShares":[143,143,143,143,143,143,142]}],"remaining":[{"id":"animal-1","gap":0},{"id":"animal-2","gap":0},{"id":"animal-3","gap":0},{"id":"animal-4","gap":0},{"id":"animal-5","gap":0},{"id":"animal-6","gap":0},{"id":"animal-7","gap":0},{"id":"animal-8","gap":0},{"id":"animal-9","gap":628},{"id":"animal-10","gap":628},{"id":"animal-11","gap":628},{"id":"animal-12","gap":628},{"id":"animal-13","gap":628},{"id":"animal-14","gap":630},{"id":"animal-15","gap":630}]},{"pooled":5,"earmarked":5,"direct":10000,"sponsor":5000,"gross":15000,"unused":0,"unmet":3000,"completed":5,"reached":15,"costs":4350,"net":10650,"receipts":[{"id":"CG-001","target":"animal-1","amount":1000,"match":200,"allocations":[{"id":"animal-1","amount":1200}],"sponsorShares":[200]},{"id":"CG-002","target":"animal-2","amount":1000,"match":200,"allocations":[{"id":"animal-2","amount":1200}],"sponsorShares":[200]},{"id":"CG-003","target":"animal-3","amount":1000,"match":200,"allocations":[{"id":"animal-3","amount":1200}],"sponsorShares":[200]},{"id":"CG-004","target":"animal-4","amount":1000,"match":200,"allocations":[{"id":"animal-4","amount":1200}],"sponsorShares":[200]},{"id":"CG-005","target":"animal-5","amount":1000,"match":200,"allocations":[{"id":"animal-5","amount":1200}],"sponsorShares":[200]},{"id":"CG-006","target":"pool","amount":1000,"match":1000,"allocations":[{"id":"animal-6","amount":200},{"id":"animal-7","amount":200},{"id":"animal-8","amount":200},{"id":"animal-9","amount":200},{"id":"animal-10","amount":200},{"id":"animal-11","amount":200},{"id":"animal-12","amount":200},{"id":"animal-13","amount":200},{"id":"animal-14","amount":200},{"id":"animal-15","amount":200}],"sponsorShares":[100,100,100,100,100,100,100,100,100,100]},{"id":"CG-007","target":"pool","amount":1000,"match":1000,"allocations":[{"id":"animal-6","amount":200},{"id":"animal-7","amount":200},{"id":"animal-8","amount":200},{"id":"animal-9","amount":200},{"id":"animal-10","amount":200},{"id":"animal-11","amount":200},{"id":"animal-12","amount":200},{"id":"animal-13","amount":200},{"id":"animal-14","amount":200},{"id":"animal-15","amount":200}],"sponsorShares":[100,100,100,100,100,100,100,100,100,100]},{"id":"CG-008","target":"pool","amount":1000,"match":1000,"allocations":[{"id":"animal-6","amount":200},{"id":"animal-7","amount":200},{"id":"animal-8","amount":200},{"id":"animal-9","amount":200},{"id":"animal-10","amount":200},{"id":"animal-11","amount":200},{"id":"animal-12","amount":200},{"id":"animal-13","amount":200},{"id":"animal-14","amount":200},{"id":"animal-15","amount":200}],"sponsorShares":[100,100,100,100,100,100,100,100,100,100]},{"id":"CG-009","target":"pool","amount":1000,"match":1000,"allocations":[{"id":"animal-6","amount":200},{"id":"animal-7","amount":200},{"id":"animal-8","amount":200},{"id":"animal-9","amount":200},{"id":"animal-10","amount":200},{"id":"animal-11","amount":200},{"id":"animal-12","amount":200},{"id":"animal-13","amount":200},{"id":"animal-14","amount":200},{"id":"animal-15","amount":200}],"sponsorShares":[100,100,100,100,100,100,100,100,100,100]},{"id":"CG-010","target":"pool","amount":1000,"match":0,"allocations":[{"id":"animal-6","amount":100},{"id":"animal-7","amount":100},{"id":"animal-8","amount":100},{"id":"animal-9","amount":100},{"id":"animal-10","amount":100},{"id":"animal-11","amount":100},{"id":"animal-12","amount":100},{"id":"animal-13","amount":100},{"id":"animal-14","amount":100},{"id":"animal-15","amount":100}],"sponsorShares":[0,0,0,0,0,0,0,0,0,0]}],"remaining":[{"id":"animal-1","gap":0},{"id":"animal-2","gap":0},{"id":"animal-3","gap":0},{"id":"animal-4","gap":0},{"id":"animal-5","gap":0},{"id":"animal-6","gap":300},{"id":"animal-7","gap":300},{"id":"animal-8","gap":300},{"id":"animal-9","gap":300},{"id":"animal-10","gap":300},{"id":"animal-11","gap":300},{"id":"animal-12","gap":300},{"id":"animal-13","gap":300},{"id":"animal-14","gap":300},{"id":"animal-15","gap":300}]},{"pooled":10,"earmarked":0,"direct":10000,"sponsor":5000,"gross":15000,"unused":0,"unmet":3000,"completed":0,"reached":15,"costs":4350,"net":10650,"receipts":[{"id":"CG-001","target":"pool","amount":1000,"match":1000,"allocations":[{"id":"animal-1","amount":134},{"id":"animal-2","amount":134},{"id":"animal-3","amount":134},{"id":"animal-4","amount":134},{"id":"animal-5","amount":134},{"id":"animal-6","amount":133},{"id":"animal-7","amount":133},{"id":"animal-8","amount":133},{"id":"animal-9","amount":133},{"id":"animal-10","amount":133},{"id":"animal-11","amount":133},{"id":"animal-12","amount":133},{"id":"animal-13","amount":133},{"id":"animal-14","amount":133},{"id":"animal-15","amount":133}],"sponsorShares":[67,67,67,67,67,67,67,67,67,67,66,66,66,66,66]},{"id":"CG-002","target":"pool","amount":1000,"match":1000,"allocations":[{"id":"animal-1","amount":134},{"id":"animal-2","amount":134},{"id":"animal-3","amount":134},{"id":"animal-4","amount":134},{"id":"animal-5","amount":134},{"id":"animal-6","amount":133},{"id":"animal-7","amount":133},{"id":"animal-8","amount":133},{"id":"animal-9","amount":133},{"id":"animal-10","amount":133},{"id":"animal-11","amount":133},{"id":"animal-12","amount":133},{"id":"animal-13","amount":133},{"id":"animal-14","amount":133},{"id":"animal-15","amount":133}],"sponsorShares":[67,67,67,67,67,67,67,67,67,67,66,66,66,66,66]},{"id":"CG-003","target":"pool","amount":1000,"match":1000,"allocations":[{"id":"animal-1","amount":134},{"id":"animal-2","amount":134},{"id":"animal-3","amount":134},{"id":"animal-4","amount":134},{"id":"animal-5","amount":134},{"id":"animal-6","amount":133},{"id":"animal-7","amount":133},{"id":"animal-8","amount":133},{"id":"animal-9","amount":133},{"id":"animal-10","amount":133},{"id":"animal-11","amount":133},{"id":"animal-12","amount":133},{"id":"animal-13","amount":133},{"id":"animal-14","amount":133},{"id":"animal-15","amount":133}],"sponsorShares":[67,67,67,67,67,67,67,67,67,67,66,66,66,66,66]},{"id":"CG-004","target":"pool","amount":1000,"match":1000,"allocations":[{"id":"animal-1","amount":134},{"id":"animal-2","amount":134},{"id":"animal-3","amount":134},{"id":"animal-4","amount":134},{"id":"animal-5","amount":134},{"id":"animal-6","amount":133},{"id":"animal-7","amount":133},{"id":"animal-8","amount":133},{"id":"animal-9","amount":133},{"id":"animal-10","amount":133},{"id":"animal-11","amount":133},{"id":"animal-12","amount":133},{"id":"animal-13","amount":133},{"id":"animal-14","amount":133},{"id":"animal-15","amount":133}],"sponsorShares":[67,67,67,67,67,67,67,67,67,67,66,66,66,66,66]},{"id":"CG-005","target":"pool","amount":1000,"match":1000,"allocations":[{"id":"animal-1","amount":134},{"id":"animal-2","amount":134},{"id":"animal-3","amount":134},{"id":"animal-4","amount":134},{"id":"animal-5","amount":134},{"id":"animal-6","amount":133},{"id":"animal-7","amount":133},{"id":"animal-8","amount":133},{"id":"animal-9","amount":133},{"id":"animal-10","amount":133},{"id":"animal-11","amount":133},{"id":"animal-12","amount":133},{"id":"animal-13","amount":133},{"id":"animal-14","amount":133},{"id":"animal-15","amount":133}],"sponsorShares":[67,67,67,67,67,67,67,67,67,67,66,66,66,66,66]},{"id":"CG-006","target":"pool","amount":1000,"match":0,"allocations":[{"id":"animal-1","amount":67},{"id":"animal-2","amount":67},{"id":"animal-3","amount":67},{"id":"animal-4","amount":67},{"id":"animal-5","amount":67},{"id":"animal-6","amount":67},{"id":"animal-7","amount":67},{"id":"animal-8","amount":67},{"id":"animal-9","amount":67},{"id":"animal-10","amount":67},{"id":"animal-11","amount":66},{"id":"animal-12","amount":66},{"id":"animal-13","amount":66},{"id":"animal-14","amount":66},{"id":"animal-15","amount":66}],"sponsorShares":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"id":"CG-007","target":"pool","amount":1000,"match":0,"allocations":[{"id":"animal-1","amount":67},{"id":"animal-2","amount":67},{"id":"animal-3","amount":67},{"id":"animal-4","amount":67},{"id":"animal-5","amount":67},{"id":"animal-6","amount":67},{"id":"animal-7","amount":67},{"id":"animal-8","amount":67},{"id":"animal-9","amount":67},{"id":"animal-10","amount":67},{"id":"animal-11","amount":66},{"id":"animal-12","amount":66},{"id":"animal-13","amount":66},{"id":"animal-14","amount":66},{"id":"animal-15","amount":66}],"sponsorShares":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"id":"CG-008","target":"pool","amount":1000,"match":0,"allocations":[{"id":"animal-1","amount":67},{"id":"animal-2","amount":67},{"id":"animal-3","amount":67},{"id":"animal-4","amount":67},{"id":"animal-5","amount":67},{"id":"animal-6","amount":67},{"id":"animal-7","amount":67},{"id":"animal-8","amount":67},{"id":"animal-9","amount":67},{"id":"animal-10","amount":67},{"id":"animal-11","amount":66},{"id":"animal-12","amount":66},{"id":"animal-13","amount":66},{"id":"animal-14","amount":66},{"id":"animal-15","amount":66}],"sponsorShares":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"id":"CG-009","target":"pool","amount":1000,"match":0,"allocations":[{"id":"animal-1","amount":67},{"id":"animal-2","amount":67},{"id":"animal-3","amount":67},{"id":"animal-4","amount":67},{"id":"animal-5","amount":67},{"id":"animal-6","amount":67},{"id":"animal-7","amount":67},{"id":"animal-8","amount":67},{"id":"animal-9","amount":67},{"id":"animal-10","amount":67},{"id":"animal-11","amount":66},{"id":"animal-12","amount":66},{"id":"animal-13","amount":66},{"id":"animal-14","amount":66},{"id":"animal-15","amount":66}],"sponsorShares":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"id":"CG-010","target":"pool","amount":1000,"match":0,"allocations":[{"id":"animal-1","amount":67},{"id":"animal-2","amount":67},{"id":"animal-3","amount":67},{"id":"animal-4","amount":67},{"id":"animal-5","amount":67},{"id":"animal-6","amount":67},{"id":"animal-7","amount":67},{"id":"animal-8","amount":67},{"id":"animal-9","amount":67},{"id":"animal-10","amount":67},{"id":"animal-11","amount":66},{"id":"animal-12","amount":66},{"id":"animal-13","amount":66},{"id":"animal-14","amount":66},{"id":"animal-15","amount":66}],"sponsorShares":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}],"remaining":[{"id":"animal-1","gap":195},{"id":"animal-2","gap":195},{"id":"animal-3","gap":195},{"id":"animal-4","gap":195},{"id":"animal-5","gap":195},{"id":"animal-6","gap":200},{"id":"animal-7","gap":200},{"id":"animal-8","gap":200},{"id":"animal-9","gap":200},{"id":"animal-10","gap":200},{"id":"animal-11","gap":205},{"id":"animal-12","gap":205},{"id":"animal-13","gap":205},{"id":"animal-14","gap":205},{"id":"animal-15","gap":205}]}]};
+const rows = data.scenarios;
+const labels = {
+ ten_small:'Ten RM12 gaps',base:'Ten RM20 gaps',no_sponsor:'No sponsor',
+ exact_need:'Ten RM10 gaps',partial_cap:'RM25 sponsor cap',low_conversion:'Three gifts with sponsor',
+ combined_downside:'Three gifts and RM50 hosting',zero:'No gifts',three:'Three unmatched gifts',
+ four:'Four unmatched gifts',one_refund:'Reverse gift 1 · RM20 gaps',small_refund:'Reverse gift 1 · RM12 gaps',
+ late_refund:'Reverse gift 10 · RM20 gaps',small_gap:'One RM12 gap',hosting:'RM50 hosting',
+ staff_stress:'Six hours · RM20 gaps',small_staff:'Six hours · RM12 gaps',no_sponsor_staff:'Six hours · no sponsor',
+ no_sponsor_host:'RM50 hosting · no sponsor'
+};
+const byId = id => document.getElementById(id);
+const rm = n => (n<0?'−':'')+'RM'+(Math.abs(n)/100).toFixed(n%100?2:0);
+const pair = (k,v) => '<div class="pair"><span>'+k+'</span><b>'+v+'</b></div>';
+for (const key of ['ten_small','base']) {
+ const r = rows[key];
+ byId('comparison').innerHTML += '<article><h2>'+rm(r.gap)+' open per request</h2>'+
+  '<b>'+rm(r.sponsor)+' matched</b> · '+rm(r.unused)+' unused'+
+  '<div aria-hidden="true" class="bar '+(key==='ten_small'?'small':'')+'"><i style="width:'+100*r.sponsor/r.cap+'%"></i></div>'+
+  pair('Gross earmarks',rm(r.gross))+pair('Economic net',rm(r.net))+'</article>';
+}
+const select = byId('scenario');
+for (const [key, label] of Object.entries(labels)) select.add(new Option(label,key));
+function show(r=rows[select.value]) {
+ if(!r)return;
+ byId('inputs').textContent = r.gifts+' × RM10 · '+rm(r.gap)+' open per request · '+rm(r.cap)+' sponsor cap · '+r.hours+' staff hours';
+ byId('money').innerHTML = pair('Donor funds retained', rm(r.direct))+pair('Sponsor used',rm(r.sponsor))+
+  pair('Sponsor unused',rm(r.unused))+pair('Gross earmarks',rm(r.gross));
+ byId('cost').innerHTML = pair('Processing and tax',rm(r.fees))+pair('Staff',rm(r.staff))+
+  pair('Hosting and inference',rm(r.hosting))+pair('Overhead',rm(r.costs));
+ byId('net').value = rm(r.net)+(r.net<0?' · deficit':' · economic net');
+ byId('note').textContent = r.refund ? 'After all gifts, reversal '+r.refund+' returns RM10 to the donor and releases '+rm(r.match_reversed)+' in matching capacity. No reassignment.' : 'No reversals. The sponsor would pay the shelter separately after reconciliation.';
+ byId('trace').innerHTML = r.receipts.map((x,i)=>pair(x.id+' · request '+(i+1)+(x.refunded?' · reversed':''),rm(x.amount)+' + '+rm(x.match)+' · '+rm(x.remaining_gap)+' still open')).join('') || '<p>No gifts to reconcile.</p>';
+}
+select.addEventListener('change',()=>show());
+byId('calculator').addEventListener('submit',event=>{
+ event.preventDefault();
+ try{
+  const r=FundingReplay.replay({gifts:Number(byId('gifts').value),gap:Math.round(Number(byId('gap').value)*100),
+    cap:Math.round(Number(byId('cap').value)*100),hours:Number(byId('hours').value),hosting:Math.round(Number(byId('hosting').value)*100)});
+  rows.custom=r;
+  if(!select.querySelector('option[value="custom"]'))select.add(new Option('My assumptions','custom'));
+  select.value='custom';byId('calc-error').textContent='';show(r);
+ }catch(error){byId('calc-error').textContent=error.message;}
+});
+function showPool(){
+ const n=Number(byId('pool-count').value);
+ byId('pool-count-label').textContent=n;
+ const baseline=FundingReplay.comparePool(0), chosen=FundingReplay.comparePool(n);
+ const panel=(title,r)=>'<article><h3>'+title+'</h3>'+pair('Match used',rm(r.sponsor))+
+  pair('Gross earmarks',rm(r.gross))+pair('Animals reached',r.reached+' / 15')+
+  pair('Requests closed',r.completed+' / 15')+pair('Economic net',rm(r.net))+'</article>';
+ byId('pool-comparison').innerHTML=panel('Ten earmarked gifts',baseline)+panel(n+' pool gifts',chosen);
+}
+byId('pool-count').addEventListener('input',showPool);
+showPool();
+show();
+</script>
+</html>
